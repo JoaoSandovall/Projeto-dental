@@ -23,9 +23,10 @@ export function FAQ() {
                 type="button"
                 aria-expanded={activeFaq === i}
                 onClick={() => setActiveFaq(activeFaq === i ? null : i)}
-                className="w-full flex items-center justify-between py-5 sm:py-6 md:py-7 bg-transparent border-0 cursor-pointer text-left"
+                style={{ touchAction: "manipulation" }}
+                className="w-full min-h-[56px] flex items-center justify-between gap-4 py-5 sm:py-6 md:py-7 bg-transparent border-0 cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--c-primary)] rounded-sm"
               >
-                <span style={{ fontSize: "1.05rem", fontWeight: 500, color: activeFaq === i ? "var(--c-accent-hover)" : "var(--c-text-main)", paddingRight: "1.25rem", transition: "color 0.3s ease" }}>
+                <span className="min-w-0 text-[1rem] sm:text-[1.05rem] font-medium leading-snug transition-colors duration-300" style={{ color: activeFaq === i ? "var(--c-accent-hover)" : "var(--c-text-main)" }}>
                   {faq.q}
                 </span>
                 <span aria-hidden="true" style={{ display: "flex", alignItems: "center", justifyContent: "center", color: "var(--c-accent)", opacity: activeFaq === i ? 1 : 0.5, flexShrink: 0, width: 28, height: 28, transition: "transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease", transform: activeFaq === i ? "rotate(135deg)" : "rotate(0deg)" }}>

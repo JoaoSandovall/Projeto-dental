@@ -11,7 +11,7 @@ function Scanner({ beforeImg, afterImg, labelBefore, labelAfter }: { beforeImg: 
     <div
       ref={containerRef}
       style={{ "--pos": "50%" } as CSSProperties}
-      className="relative w-full aspect-[16/10] lg:aspect-[4/3] bg-[#0A0A0A] overflow-hidden rounded-2xl md:rounded-[2rem] border border-white/10 group cursor-ew-resize shadow-2xl"
+      className="relative w-full aspect-[16/10] bg-[#0A0A0A] overflow-hidden rounded-2xl md:rounded-[2rem] border border-white/10 group cursor-ew-resize shadow-2xl"
     >
       <img
         src={afterImg}
@@ -63,11 +63,11 @@ function Scanner({ beforeImg, afterImg, labelBefore, labelAfter }: { beforeImg: 
         aria-label="Scanner de Antes e Depois"
       />
       
-      <div className="absolute top-3.5 left-3.5 sm:top-6 sm:left-6 px-3 sm:px-3.5 py-1.5 bg-black/60 backdrop-blur-md rounded-full border border-white/15 z-10 pointer-events-none flex items-center">
-        <span className="text-white text-[0.72rem] sm:text-[0.78rem] font-medium whitespace-nowrap leading-none">{labelBefore}</span>
+      <div className="absolute top-3 left-3 sm:top-5 sm:left-5 px-2.5 sm:px-3.5 py-1.5 bg-black/60 backdrop-blur-md rounded-full border border-white/15 z-10 pointer-events-none flex items-center">
+        <span className="text-white text-[0.7rem] sm:text-[0.78rem] font-medium whitespace-nowrap leading-none">{labelBefore}</span>
       </div>
-      <div className="absolute top-3.5 right-3.5 sm:top-6 sm:right-6 px-3 sm:px-3.5 py-1.5 bg-[var(--c-accent)]/95 backdrop-blur-md rounded-full border border-black/10 z-10 pointer-events-none flex items-center">
-        <span className="text-[#1C1B1A] text-[0.72rem] sm:text-[0.78rem] font-medium whitespace-nowrap leading-none">{labelAfter}</span>
+      <div className="absolute top-3 right-3 sm:top-5 sm:right-5 px-2.5 sm:px-3.5 py-1.5 bg-[var(--c-accent)]/95 backdrop-blur-md rounded-full border border-black/10 z-10 pointer-events-none flex items-center">
+        <span className="text-[#1C1B1A] text-[0.7rem] sm:text-[0.78rem] font-medium whitespace-nowrap leading-none">{labelAfter}</span>
       </div>
     </div>
   );
@@ -83,10 +83,10 @@ export function ResultsCTA() {
   };
 
   return (
-    <section id="resultados" className="relative bg-[#050505] scroll-mt-20 md:scroll-mt-24 py-16 sm:py-24 md:py-32 overflow-hidden border-t border-white/5">
-      <div className="max-w-[1440px] mx-auto px-6 md:px-10 lg:px-20">
+    <section id="resultados" className="relative bg-[#050505] scroll-mt-20 sm:scroll-mt-24 xl:scroll-mt-28 py-16 sm:py-24 md:py-32 overflow-x-clip border-t border-white/5">
+      <div className="max-w-[1440px] mx-auto px-5 sm:px-6 md:px-10 lg:px-12 xl:px-20">
         
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-20 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-12 lg:gap-14 xl:gap-20 items-center">
           
           <m.div
             initial={{ opacity: 0, x: -30 }}
@@ -100,22 +100,22 @@ export function ResultsCTA() {
             </span>
             
             <h2
-              className="text-[clamp(2.25rem,1.35rem+2.8vw,4.1rem)] leading-[1.02] text-white font-normal tracking-[-0.028em] mb-7"
+              className="text-[clamp(2.25rem,1.35rem+2.8vw,4.1rem)] leading-[1.02] text-white font-normal tracking-[-0.028em] mb-6 sm:mb-7"
               style={serif}
             >
               {results_cta.title1} <br/>
               <em className="italic font-normal text-white/85">{results_cta.title2}</em>
             </h2>
             
-            <p className="text-white/72 text-[1rem] font-normal leading-[1.68] mb-9 max-w-md">
+            <p className="text-white/72 text-[0.98rem] sm:text-[1rem] font-normal leading-[1.68] mb-7 sm:mb-9 max-w-xl lg:max-w-md">
               {results_cta.p1} <strong className="text-white font-semibold">{results_cta.p_bold1}</strong> {results_cta.p2} <strong className="text-white font-semibold">{results_cta.p_bold2}</strong> {results_cta.p3}
             </p>
 
-            <div className="w-full p-6 md:p-7 bg-[#0F0F0F] border border-white/8 rounded-2xl mb-10 max-w-md">
+            <div className="w-full p-5 sm:p-6 md:p-7 bg-[#0F0F0F] border border-white/8 rounded-2xl mb-0 lg:mb-10 max-w-xl lg:max-w-md">
               <span className="text-white/45 text-[0.8rem] font-medium block mb-2">
                 Caso em Destaque
               </span>
-              <h3 className="text-white text-[1.35rem] font-normal tracking-[-0.015em] mb-2" style={serif}>
+              <h3 className="text-white text-[1.3rem] sm:text-[1.35rem] font-normal tracking-[-0.015em] mb-2" style={serif}>
                 {highlightCase.category}
               </h3>
               <p className="text-white/72 text-[0.92rem] font-normal leading-[1.68]">
@@ -135,7 +135,7 @@ export function ResultsCTA() {
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 1, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-7 w-full flex justify-end"
+            className="lg:col-span-7 w-full flex justify-center lg:justify-end"
           >
             <Scanner
               beforeImg={highlightCase.beforeImg}
@@ -146,8 +146,8 @@ export function ResultsCTA() {
           </m.div>
         </div>
 
-        <div className="lg:hidden mt-16 flex justify-center w-full" onTouchStart={() => preloadRoute("/resultados")}>
-          <Button onClick={goToResultados} colorTheme="dark" className="w-full max-w-sm">
+        <div className="lg:hidden mt-8 sm:mt-10 flex justify-center w-full" onTouchStart={() => preloadRoute("/resultados")}>
+          <Button onClick={goToResultados} colorTheme="dark" className="w-full sm:w-auto sm:min-w-[280px]">
             {results_cta.btn}
           </Button>
         </div>

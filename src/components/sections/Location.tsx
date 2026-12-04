@@ -30,14 +30,14 @@ export function Location() {
   return (
     <section 
       id="localizacao" 
-      className="w-full bg-[var(--c-bg)] scroll-mt-20 md:scroll-mt-24 py-16 sm:py-24 md:py-32 border-t border-[rgba(var(--c-primary-rgb),0.05)]"
+      className="w-full bg-[var(--c-bg)] scroll-mt-20 sm:scroll-mt-24 xl:scroll-mt-28 py-16 sm:py-24 md:py-32 border-t border-[rgba(var(--c-primary-rgb),0.05)]"
     >
-      <div className="max-w-[1440px] mx-auto px-6 md:px-10 lg:px-20 grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-14 lg:gap-12">
+      <div className="max-w-[1440px] mx-auto px-5 sm:px-6 md:px-10 lg:px-12 xl:px-20 grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-12 lg:gap-10 xl:gap-14">
         
         <div className="lg:col-span-5 flex flex-col justify-between">
           <div>
             <h2 
-              className="text-[clamp(2.35rem,1.4rem+3.2vw,4.5rem)] leading-[1.02] font-normal text-[var(--c-text-main)] tracking-[-0.028em] mb-10 md:mb-14"
+              className="text-[clamp(2.25rem,1.4rem+3.2vw,4.5rem)] leading-[1.02] font-normal text-[var(--c-text-main)] tracking-[-0.028em] mb-8 sm:mb-10 md:mb-12"
               style={serif}
             >
               {location.title1} <br />
@@ -45,29 +45,29 @@ export function Location() {
             </h2>
 
             <div className="flex flex-col">
-              <div className="py-5 sm:py-6 border-t border-[rgba(var(--c-primary-rgb),0.1)] flex flex-col sm:flex-row gap-1.5 sm:gap-8 justify-between group">
-                <span className="text-[0.875rem] font-medium text-[var(--c-text-muted)] w-36 shrink-0 group-hover:text-[var(--c-text-main)] transition-colors">
+              <div className="py-5 sm:py-6 border-t border-[rgba(var(--c-primary-rgb),0.1)] flex flex-col sm:flex-row gap-1.5 sm:gap-6 lg:gap-4 xl:gap-8 justify-between group">
+                <span className="text-[0.875rem] font-medium text-[var(--c-text-muted)] sm:w-32 xl:w-36 shrink-0 group-hover:text-[var(--c-text-main)] transition-colors">
                   {location.box1.title}
                 </span>
-                <div className="text-[var(--c-text-main)] text-[0.98rem] font-normal leading-[1.65] flex-1">
+                <div className="min-w-0 text-[var(--c-text-main)] text-[0.96rem] sm:text-[0.98rem] font-normal leading-[1.65] flex-1">
                   {location.box1.value1} <br />
                   {location.box1.value2}
                 </div>
               </div>
-              <div className="py-5 sm:py-6 border-t border-[rgba(var(--c-primary-rgb),0.1)] flex flex-col sm:flex-row gap-1.5 sm:gap-8 justify-between group">
-                <span className="text-[0.875rem] font-medium text-[var(--c-text-muted)] w-36 shrink-0 group-hover:text-[var(--c-text-main)] transition-colors">
+              <div className="py-5 sm:py-6 border-t border-[rgba(var(--c-primary-rgb),0.1)] flex flex-col sm:flex-row gap-1.5 sm:gap-6 lg:gap-4 xl:gap-8 justify-between group">
+                <span className="text-[0.875rem] font-medium text-[var(--c-text-muted)] sm:w-32 xl:w-36 shrink-0 group-hover:text-[var(--c-text-main)] transition-colors">
                   {location.box2.title}
                 </span>
-                <div className="text-[var(--c-text-main)] text-[0.98rem] font-normal leading-[1.65] flex-1">
+                <div className="min-w-0 text-[var(--c-text-main)] text-[0.96rem] sm:text-[0.98rem] font-normal leading-[1.65] flex-1">
                   {location.box2.value1} <br />
                   {location.box2.value2}
                 </div>
               </div>
-              <div className="py-5 sm:py-6 border-y border-[rgba(var(--c-primary-rgb),0.1)] flex flex-col sm:flex-row gap-1.5 sm:gap-8 justify-between group">
-                <span className="text-[0.875rem] font-medium text-[var(--c-text-muted)] w-36 shrink-0 group-hover:text-[var(--c-text-main)] transition-colors">
+              <div className="py-5 sm:py-6 border-y border-[rgba(var(--c-primary-rgb),0.1)] flex flex-col sm:flex-row gap-1.5 sm:gap-6 lg:gap-4 xl:gap-8 justify-between group">
+                <span className="text-[0.875rem] font-medium text-[var(--c-text-muted)] sm:w-32 xl:w-36 shrink-0 group-hover:text-[var(--c-text-main)] transition-colors">
                   {location.box3.title}
                 </span>
-                <div className="text-[var(--c-text-main)] text-[0.98rem] font-normal leading-[1.65] flex-1">
+                <div className="min-w-0 text-[var(--c-text-main)] text-[0.96rem] sm:text-[0.98rem] font-normal leading-[1.65] flex-1">
                   {location.box3.value1} <br />
                   {location.box3.value2}
                 </div>
@@ -75,8 +75,8 @@ export function Location() {
             </div>
           </div>
 
-          <div className="mt-8 sm:mt-12 lg:mt-0 pt-2 sm:pt-4">
-            <Button as="a" href={clinica.endereco.mapaGpsUrl} target="_blank" className="mt-2 sm:mt-6 w-full sm:w-auto border-black/30">
+          <div className="mt-8 sm:mt-10">
+            <Button as="a" href={clinica.endereco.mapaGpsUrl} target="_blank" className="w-full sm:w-auto border-black/30">
               {location.btn}
             </Button>
           </div>
@@ -84,7 +84,7 @@ export function Location() {
 
         <div
           ref={mapBoxRef}
-          className="lg:col-span-7 w-full h-[320px] sm:h-[420px] lg:h-auto min-h-[320px] sm:min-h-[420px] lg:min-h-[500px] relative rounded-[1.5rem] md:rounded-[2rem] overflow-hidden bg-[var(--c-light-surface)] group shadow-[0_20px_50px_rgba(0,0,0,0.05)]"
+          className="lg:col-span-7 w-full h-[300px] sm:h-[380px] md:h-[420px] lg:h-auto lg:min-h-[500px] relative rounded-[1.5rem] md:rounded-[2rem] overflow-hidden bg-[var(--c-light-surface)] group shadow-[0_20px_50px_rgba(0,0,0,0.05)]"
         >
           {mapActive && (
             <iframe 

@@ -84,6 +84,23 @@ export function Header({ goTo }: { goTo: (id: string) => void }) {
     return () => { document.body.style.overflow = ""; };
   }, [menuOpen]);
 
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const onMqChange = () => {
+      if (mq.matches) setMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    mq.addEventListener("change", onMqChange);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      mq.removeEventListener("change", onMqChange);
+    };
+  }, [menuOpen]);
+
   const handleNav = (href: string, isPage: boolean) => {
     setMenuOpen(false);
     if (isPage) {
@@ -106,8 +123,8 @@ export function Header({ goTo }: { goTo: (id: string) => void }) {
             : "bg-transparent border-b border-transparent"
         }`}
       >
-        {/* Contêiner desktop único e matematicamente centralizado (tanto aberto quanto recolhido no scroll) */}
-        <div className="flex h-[72px] sm:h-[76px] xl:h-[92px] w-full max-w-[1920px] mx-auto px-5 sm:px-6 lg:px-8 relative z-20">
+        {/* Contêiner desktop alinhado com a grade principal do site (1440px) */}
+        <div className="flex h-[72px] sm:h-[76px] xl:h-[92px] w-full max-w-[1440px] mx-auto pl-[max(1.25rem,env(safe-area-inset-left,0px))] pr-[max(1.25rem,env(safe-area-inset-right,0px))] sm:px-6 md:px-10 lg:px-12 xl:px-20 relative z-20">
           
           <m.div 
             variants={containerVariants as any} 
@@ -115,33 +132,39 @@ export function Header({ goTo }: { goTo: (id: string) => void }) {
             animate="visible" 
             className="hidden lg:flex items-center justify-center w-full"
           >
-            <m.button variants={itemVariants as any} onClick={goHome} className="flex items-center gap-3 active:scale-95 shrink-0 cursor-pointer transition-transform duration-300">
+            <m.button
+              type="button"
+              variants={itemVariants as any}
+              onClick={goHome}
+              className="flex items-center gap-2.5 xl:gap-3 active:scale-95 shrink-0 cursor-pointer transition-transform duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--c-primary)] rounded-sm"
+            >
               <img
                 src={clinica.logoUrl}
-                alt="Logo"
-                className="h-10 xl:h-12 w-auto object-contain"
+                alt="Logo Vivere Odontologia"
+                className="h-9 xl:h-11 w-auto object-contain"
               />
-              <div className="hidden xl:flex flex-col text-[var(--c-text-main)] tracking-[-0.02em] text-left font-normal" style={serif}>
-                <span className="text-[1.18rem] leading-[1.08]">Vivere</span>
-                <span className="text-[1.18rem] leading-[1.08]">Odontologia</span>
+              <div className="flex flex-col text-[var(--c-text-main)] tracking-[-0.02em] text-left font-normal" style={serif}>
+                <span className="text-[1.04rem] xl:text-[1.16rem] leading-[1.06]">Vivere</span>
+                <span className="text-[1.04rem] xl:text-[1.16rem] leading-[1.06]">Odontologia</span>
               </div>
             </m.button>
             
             {/* Espaçador Dinâmico Esquerdo */}
             <div 
-              className={`flex-1 w-full ${spacerTransition}`} 
-              style={{ maxWidth: scrolled ? "52px" : "1200px" }} 
+              className={`flex-1 min-w-4 w-full ${spacerTransition}`} 
+              style={{ maxWidth: scrolled ? "44px" : "1200px" }} 
             />
 
-            <nav aria-label="Navegação Principal" className="flex items-center gap-6 xl:gap-9 shrink-0">
+            <nav aria-label="Navegação Principal" className="flex items-center gap-5 xl:gap-8 shrink-0">
               {navLinks.map((link) => (
                 <m.button 
+                  type="button"
                   variants={itemVariants as any}
                   key={link.href} 
                   onMouseEnter={link.isPage ? () => preloadRoute(link.href) : undefined}
                   onTouchStart={link.isPage ? () => preloadRoute(link.href) : undefined}
                   onClick={() => handleNav(link.href, link.isPage)} 
-                  className="text-[0.875rem] xl:text-[0.9rem] tracking-[-0.005em] font-normal transition-colors duration-300 whitespace-nowrap cursor-pointer text-[var(--c-text-muted)] hover:text-[var(--c-text-main)]"
+                  className="text-[0.85rem] xl:text-[0.9rem] tracking-[-0.005em] font-normal transition-colors duration-300 whitespace-nowrap cursor-pointer text-[var(--c-text-muted)] hover:text-[var(--c-text-main)] py-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--c-primary)] rounded-sm"
                 >
                   {link.label}
                 </m.button>
@@ -150,33 +173,38 @@ export function Header({ goTo }: { goTo: (id: string) => void }) {
 
             {/* Espaçador Dinâmico Direito */}
             <div 
-              className={`flex-1 w-full ${spacerTransition}`} 
-              style={{ maxWidth: scrolled ? "52px" : "1200px" }} 
+              className={`flex-1 min-w-4 w-full ${spacerTransition}`} 
+              style={{ maxWidth: scrolled ? "44px" : "1200px" }} 
             />
 
             <m.button
+              type="button"
               variants={itemVariants as any}
               onClick={() => handleNav("contato", false)}
-              className="px-6 xl:px-7 py-2.5 text-[0.85rem] font-medium rounded-full tracking-[-0.005em] whitespace-nowrap shrink-0 cursor-pointer border bg-[var(--c-primary)] text-white hover:bg-[var(--c-primary-hover)] border-[var(--c-primary)] transition-colors duration-300 shadow-sm"
+              className="px-5 xl:px-7 py-2.5 text-[0.84rem] xl:text-[0.85rem] font-medium rounded-full tracking-[-0.005em] whitespace-nowrap shrink-0 cursor-pointer border bg-[var(--c-primary)] text-white hover:bg-[var(--c-primary-hover)] border-[var(--c-primary)] transition-colors duration-300 shadow-sm focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[var(--c-accent-hover)]"
             >
               Agendar Consulta
             </m.button>
           </m.div>
 
           {/* MOBILE HEADER */}
-          <div className="lg:hidden flex items-center justify-between w-full">
-            <button onClick={goHome} className="flex items-center gap-2.5 sm:gap-3 cursor-pointer text-left active:scale-95 transition-transform">
+          <div className="lg:hidden flex items-center justify-between gap-3 w-full">
+            <button
+              type="button"
+              onClick={goHome}
+              className="flex items-center gap-2.5 sm:gap-3 min-w-0 cursor-pointer text-left active:scale-95 transition-transform focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--c-primary)] rounded-sm"
+            >
               <img
                 src={clinica.logoUrl}
-                alt="Logo"
-                className="h-9 md:h-10 w-auto object-contain"
+                alt="Logo Vivere Odontologia"
+                className="h-9 md:h-10 w-auto object-contain shrink-0"
               />
-              <div className="flex flex-col text-[var(--c-text-main)] tracking-[-0.02em] font-normal" style={serif}>
-                <span className="text-[1.1rem] sm:text-[1.15rem] leading-[1.06]">Vivere</span>
-                <span className="text-[1.1rem] sm:text-[1.15rem] leading-[1.06]">Odontologia</span>
+              <div className="flex flex-col text-[var(--c-text-main)] tracking-[-0.02em] font-normal leading-none" style={serif}>
+                <span className="text-[1.06rem] sm:text-[1.15rem] leading-[1.06]">Vivere</span>
+                <span className="text-[1.06rem] sm:text-[1.15rem] leading-[1.06]">Odontologia</span>
               </div>
             </button>
-            <div className="relative z-20 -mr-2 flex items-center justify-center min-w-[44px] min-h-[44px]">
+            <div className="relative z-20 -mr-2 shrink-0 flex items-center justify-center min-w-[44px] min-h-[44px]">
               <Hamburger
                 toggled={menuOpen}
                 toggle={setMenuOpen}
@@ -200,23 +228,25 @@ export function Header({ goTo }: { goTo: (id: string) => void }) {
               exit="hidden"
               className="lg:hidden w-full bg-[#FFFFFF] shadow-2xl border-t border-[rgba(var(--c-primary-rgb),0.06)] overflow-hidden"
             >
-              <div className="py-4 px-6 pb-[max(2rem,env(safe-area-inset-bottom,2rem))] flex flex-col max-h-[calc(100dvh-72px)] overflow-y-auto">
+              <div className="py-4 px-5 sm:px-6 md:px-10 pb-[max(2rem,env(safe-area-inset-bottom,2rem))] flex flex-col max-h-[calc(100dvh-var(--header-h)-env(safe-area-inset-top,0px))] overflow-y-auto overscroll-y-contain">
                 {navLinks.map((link) => (
                   <m.button 
+                    type="button"
                     variants={mobileLinkVariants as any}
                     key={link.href} 
                     onTouchStart={link.isPage ? () => preloadRoute(link.href) : undefined}
                     onClick={() => handleNav(link.href, link.isPage)} 
                     style={serif}
-                    className="group w-full flex items-center justify-between text-left text-[1.45rem] font-normal text-[var(--c-text-main)] py-3.5 border-b border-[rgba(var(--c-primary-rgb),0.08)] tracking-[-0.015em] cursor-pointer active:text-[var(--c-accent)] transition-colors"
+                    className="group w-full flex items-center justify-between text-left text-[1.4rem] sm:text-[1.5rem] font-normal text-[var(--c-text-main)] py-3.5 min-h-[48px] border-b border-[rgba(var(--c-primary-rgb),0.08)] tracking-[-0.015em] cursor-pointer active:text-[var(--c-accent)] transition-colors"
                   >
                     <span>{link.label}</span>
                   </m.button>
                 ))}
                 <m.button 
+                  type="button"
                   variants={mobileLinkVariants as any}
                   onClick={() => handleNav("contato", false)} 
-                  className="mt-6 px-5 py-3.5 text-[0.9rem] font-medium text-center rounded-full tracking-[-0.005em] transition-all bg-[var(--c-primary)] text-white active:scale-[0.98] hover:bg-black cursor-pointer block shadow-md"
+                  className="mt-6 px-5 py-3.5 min-h-[48px] text-[0.92rem] font-medium text-center rounded-full tracking-[-0.005em] transition-all bg-[var(--c-primary)] text-white active:scale-[0.98] hover:bg-black cursor-pointer block shadow-md"
                 >
                   Agendar Consulta
                 </m.button>

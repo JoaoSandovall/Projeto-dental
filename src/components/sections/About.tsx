@@ -17,11 +17,19 @@ const cardSpringTransition = {
   mass: 0.8,
 };
 
+type ViewportTier = "mobile" | "tablet" | "desktop";
+
+function getViewportTier(): ViewportTier {
+  if (typeof window === "undefined") return "desktop";
+  if (window.matchMedia("(max-width: 639px)").matches) return "mobile";
+  if (window.matchMedia("(max-width: 1023px)").matches) return "tablet";
+  return "desktop";
+}
+
 export function About() {
   const [currentIndex, setCurrentIndex] = useState(60);
-  const [isMobile, setIsMobile] = useState(
-    () => typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches
-  );
+  const [tier, setTier] = useState<ViewportTier>(getViewportTier);
+  const isMobile = tier === "mobile";
 
   // Drag horizontal leve (substitui o motor pesado do domMax mantendo a mesma elasticidade 0.18 e mola)
   const rawDragX = useMotionValue(0);
@@ -36,11 +44,16 @@ export function About() {
   }>({ active: false, startX: 0, startY: 0, startTime: 0, locked: null, moved: false });
 
   useEffect(() => {
-    const mq = window.matchMedia("(max-width: 767px)");
-    const handleChange = () => setIsMobile(mq.matches);
+    const mqSm = window.matchMedia("(max-width: 639px)");
+    const mqLg = window.matchMedia("(max-width: 1023px)");
+    const handleChange = () => setTier(getViewportTier());
     handleChange();
-    mq.addEventListener("change", handleChange);
-    return () => mq.removeEventListener("change", handleChange);
+    mqSm.addEventListener("change", handleChange);
+    mqLg.addEventListener("change", handleChange);
+    return () => {
+      mqSm.removeEventListener("change", handleChange);
+      mqLg.removeEventListener("change", handleChange);
+    };
   }, []);
 
   const handlePointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
@@ -109,13 +122,20 @@ export function About() {
 
   const activeDot = ((currentIndex % galleryLen) + galleryLen) % galleryLen;
 
+  const jumpToDot = (targetDot: number) => {
+    let diff = targetDot - activeDot;
+    if (diff > galleryLen / 2) diff -= galleryLen;
+    if (diff < -galleryLen / 2) diff += galleryLen;
+    setCurrentIndex((prev) => prev + diff);
+  };
+
   return (
     <section 
       id="sobre" 
-      className="relative w-full bg-[var(--c-bg)] scroll-mt-20 md:scroll-mt-24 py-14 sm:py-20 md:py-28 overflow-hidden flex flex-col items-center justify-center select-none"
+      className="relative w-full bg-[var(--c-bg)] scroll-mt-20 sm:scroll-mt-24 xl:scroll-mt-28 py-14 sm:py-20 md:py-28 overflow-x-clip flex flex-col items-center justify-center select-none"
     >
       {/* Vitrine 2.5D Stacked */}
-      <div className="relative w-full h-[400px] sm:h-[480px] md:h-[580px] flex items-center justify-center overflow-hidden z-10">
+      <div className="relative w-full max-w-[1440px] mx-auto h-[410px] sm:h-[500px] md:h-[540px] lg:h-[580px] flex items-center justify-center overflow-hidden z-10 md:[mask-image:linear-gradient(to_right,transparent_0%,black_6%,black_94%,transparent_100%)]">
         <m.div 
           style={{ x: dragX }}
           onPointerDown={handlePointerDown}
@@ -133,8 +153,8 @@ export function About() {
             
             const scale = Math.max(1 - absDistance * 0.15, 0.65);
             const zIndex = 50 - absDistance;
-            const baseOffset = isMobile ? 112 : 240;
-            const secondaryOffset = isMobile ? 74 : 160;
+            const baseOffset = tier === "mobile" ? 106 : tier === "tablet" ? 174 : 226;
+            const secondaryOffset = tier === "mobile" ? 68 : tier === "tablet" ? 116 : 150;
             
             const translateX = isCenter 
               ? 0 
@@ -152,7 +172,7 @@ export function About() {
                 }}
                 transition={cardSpringTransition}
               >
-                <div className="relative w-[256px] sm:w-[330px] md:w-[376px] aspect-[3/4.1] rounded-[1.75rem] md:rounded-[2rem] overflow-hidden bg-white shadow-[0_20px_60px_rgba(0,0,0,0.12)] group">
+                <div className="relative w-[min(68vw,256px)] sm:w-[310px] md:w-[336px] lg:w-[366px] aspect-[3/4.1] rounded-[1.75rem] md:rounded-[2rem] overflow-hidden bg-white shadow-[0_20px_54px_rgba(0,0,0,0.12)] group">
                   <img
                     src={img.url}
                     alt={img.title}
@@ -193,30 +213,44 @@ export function About() {
         </m.div>
       </div>
 
-      <div className="flex items-center justify-center gap-4 mt-5 sm:mt-8 z-20">
+      <div className="flex items-center justify-center gap-3.5 sm:gap-4 mt-5 sm:mt-8 z-20">
         <button 
+          type="button"
           onClick={() => setCurrentIndex((prev) => prev - 1)}
-          className="w-11 h-11 md:w-10 md:h-10 rounded-full border border-[rgba(var(--c-primary-rgb),0.12)] flex items-center justify-center text-[var(--c-primary)] hover:border-[var(--c-accent)] hover:text-[var(--c-accent)] hover:bg-[var(--c-accent)]/5 active:scale-90 transition-all bg-white"
-          aria-label="Anterior"
+          style={{ touchAction: "manipulation" }}
+          className="w-11 h-11 rounded-full border border-[rgba(var(--c-primary-rgb),0.36)] flex items-center justify-center text-[var(--c-primary)] hover:border-[var(--c-accent)] hover:text-[var(--c-accent-hover)] hover:bg-[var(--c-accent)]/5 active:scale-90 transition-all bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--c-primary)]"
+          aria-label="Foto anterior"
         >
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
         </button>
 
-        <div className="flex items-center gap-2 px-1" aria-hidden="true">
-          {gallery.map((_, idx) => (
-            <span
-              key={idx}
-              className={`h-1.5 rounded-full transition-all duration-300 ${
-                activeDot === idx ? "w-5 bg-[var(--c-accent)]" : "w-1.5 bg-[rgba(var(--c-primary-rgb),0.18)]"
-              }`}
-            />
+        <div className="flex items-center gap-0.5 px-1" role="group" aria-label="Selecionar foto da galeria">
+          {gallery.map((item, idx) => (
+            <button
+              key={item.title}
+              type="button"
+              onClick={() => jumpToDot(idx)}
+              aria-current={activeDot === idx ? "true" : undefined}
+              aria-label={`Ver ${item.title}`}
+              style={{ touchAction: "manipulation" }}
+              className="inline-flex items-center justify-center min-w-[24px] min-h-[24px] p-1 rounded-full focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--c-primary)]"
+            >
+              <span
+                aria-hidden="true"
+                className={`block h-2 rounded-full transition-all duration-300 ${
+                  activeDot === idx ? "w-5 bg-[var(--c-accent-hover)]" : "w-2 bg-[#8D8A86]"
+                }`}
+              />
+            </button>
           ))}
         </div>
         
         <button 
+          type="button"
           onClick={() => setCurrentIndex((prev) => prev + 1)}
-          className="w-11 h-11 md:w-10 md:h-10 rounded-full border border-[rgba(var(--c-primary-rgb),0.12)] flex items-center justify-center text-[var(--c-primary)] hover:border-[var(--c-accent)] hover:text-[var(--c-accent)] hover:bg-[var(--c-accent)]/5 active:scale-90 transition-all bg-white"
-          aria-label="Próximo"
+          style={{ touchAction: "manipulation" }}
+          className="w-11 h-11 rounded-full border border-[rgba(var(--c-primary-rgb),0.36)] flex items-center justify-center text-[var(--c-primary)] hover:border-[var(--c-accent)] hover:text-[var(--c-accent-hover)] hover:bg-[var(--c-accent)]/5 active:scale-90 transition-all bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--c-primary)]"
+          aria-label="Próxima foto"
         >
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
         </button>

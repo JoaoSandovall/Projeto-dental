@@ -8,11 +8,12 @@ export function FloatingWhatsApp() {
     <m.a
       href={clinica.contato.whatsappUrl}
       target="_blank"
-      rel="noreferrer"
+      rel="noopener noreferrer"
       initial={{ scale: 0, opacity: 0 }}
       animate={{ scale: 1, opacity: 1 }}
       transition={{ delay: 1, duration: 0.5, type: "spring", bounce: 0.5 }}
-      className="md:hidden fixed bottom-6 right-6 z-[9990] flex items-center justify-center w-[54px] h-[54px] bg-[#25D366] text-white rounded-full shadow-[0_10px_30px_rgba(37,211,102,0.4)] hover:bg-[#20bd5a] active:scale-95 transition-all duration-300 group"
+      style={{ touchAction: "manipulation" }}
+      className="md:hidden fixed bottom-[max(1.25rem,calc(env(safe-area-inset-bottom,0px)+0.75rem))] right-[max(1.25rem,calc(env(safe-area-inset-right,0px)+0.75rem))] z-[9990] flex items-center justify-center w-[54px] h-[54px] bg-[#25D366] text-white rounded-full shadow-[0_10px_30px_rgba(37,211,102,0.4)] hover:bg-[#20bd5a] active:scale-95 transition-all duration-300 group focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#25D366]"
       aria-label="Agendar Consulta pelo WhatsApp"
     >
       <svg viewBox="0 0 24 24" fill="currentColor" className="w-7 h-7 md:w-8 md:h-8 relative z-10" aria-hidden="true">

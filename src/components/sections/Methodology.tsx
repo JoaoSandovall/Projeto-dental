@@ -1,22 +1,23 @@
 import { useRef } from "react";
-import { m, useScroll, useTransform } from "framer-motion";
+import { m, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { serif, globalData } from "../../data/content";
 import { Button } from "../ui/Button";
 
-function ScrollLinkedItem({ item, index }: { item: any; index: number }) {
+function ScrollLinkedItem({ item, index }: { item: { title: string; content: string }; index: number }) {
   const itemRef = useRef<HTMLDivElement>(null);
+  const shouldReduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({
     target: itemRef,
-    offset: ["start 95%", "start 45%"]
+    offset: ["start 95%", "start 65%"]
   });
-  const opacity = useTransform(scrollYProgress, [0, 1], [0.2, 1]);
-  const y = useTransform(scrollYProgress, [0, 1], [32, 0]);
+  const opacity = useTransform(scrollYProgress, [0, 1], [0.35, 1]);
+  const y = useTransform(scrollYProgress, [0, 1], [24, 0]);
 
   return (
     <m.div 
       ref={itemRef}
-      style={{ opacity, y }}
-      className="flex flex-col border-t border-[rgba(var(--c-primary-rgb),0.1)] py-10 sm:py-14 md:py-20 last:pb-0 group will-change-transform"
+      style={shouldReduceMotion ? undefined : { opacity, y }}
+      className="flex flex-col border-t border-[rgba(var(--c-primary-rgb),0.1)] py-10 sm:py-14 md:py-16 lg:first:pt-8 last:pb-0 group will-change-transform"
     >
       <span style={serif} className="text-[var(--c-text-muted)] italic text-[1.15rem] md:text-[1.25rem] font-normal mb-3 md:mb-5 block tabular-nums">
         0{index + 1}
@@ -43,8 +44,8 @@ export function Methodology() {
   };
 
   return (
-    <section id="metodologia" className="relative bg-[var(--c-bg)] scroll-mt-20 md:scroll-mt-24 py-16 sm:py-24 md:py-32">
-      <div className="max-w-[1440px] mx-auto px-6 md:px-10 lg:px-20 flex flex-col lg:flex-row items-start gap-10 sm:gap-12 lg:gap-24">
+    <section id="metodologia" className="relative bg-[var(--c-bg)] scroll-mt-20 sm:scroll-mt-24 xl:scroll-mt-28 py-16 sm:py-24 md:py-32">
+      <div className="max-w-[1440px] mx-auto px-5 sm:px-6 md:px-10 lg:px-12 xl:px-20 flex flex-col lg:flex-row items-start gap-10 sm:gap-12 lg:gap-20 xl:gap-24">
         
         {/* Lado Fixo */}
         <div className="w-full lg:w-5/12 lg:sticky lg:top-32 flex flex-col justify-center">

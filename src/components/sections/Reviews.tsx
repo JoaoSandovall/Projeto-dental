@@ -450,9 +450,9 @@ export function Reviews() {
       id="depoimentos"
       aria-roledescription="carousel"
       aria-label="Avaliações de pacientes no Google"
-      className="relative w-full bg-[var(--c-bg)] scroll-mt-20 md:scroll-mt-24 py-16 sm:py-24 md:py-32 border-t border-[rgba(var(--c-primary-rgb),0.06)] overflow-x-clip"
+      className="relative w-full bg-[var(--c-bg)] scroll-mt-20 sm:scroll-mt-24 xl:scroll-mt-28 py-16 sm:py-24 md:py-32 border-t border-[rgba(var(--c-primary-rgb),0.06)] overflow-x-clip"
     >
-      <div className="max-w-[1440px] mx-auto px-6 md:px-10 lg:px-20">
+      <div className="max-w-[1440px] mx-auto px-5 sm:px-6 md:px-10 lg:px-12 xl:px-20">
         {/* Cabeçalho editorial centralizado + resumo do Google */}
         <div className="reveal max-w-2xl mx-auto text-center mb-10 sm:mb-12 md:mb-16">
           <h2
@@ -512,7 +512,7 @@ export function Reviews() {
       </div>
 
       {/* Área do carrossel: controles antes da trilha na ordem do DOM */}
-      <div className="reveal max-w-[1440px] mx-auto md:px-10 lg:px-20">
+      <div className="reveal max-w-[1440px] mx-auto md:px-10 lg:px-12 xl:px-20">
         <div className="relative">
           <div className="flex items-center justify-center gap-3 mb-5 lg:mb-0 lg:absolute lg:-inset-x-5 xl:-inset-x-6 lg:top-1/2 lg:-translate-y-1/2 lg:z-20 lg:justify-between lg:pointer-events-none">
             <button
@@ -591,27 +591,27 @@ export function Reviews() {
                     rel={isPlaceholder ? undefined : "noopener noreferrer"}
                     onClick={isPlaceholder ? (e) => e.preventDefault() : undefined}
                     aria-label={`Avaliação de ${review.author} no Google — ${reviews.itemLinkLabel}`}
-                    className={`group h-full flex flex-col justify-between gap-7 p-6 sm:p-7 md:p-8 rounded-2xl border transition-[background-color,border-color,opacity,box-shadow] duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--c-primary)] ${
+                    className={`group h-full flex flex-col justify-between gap-6 sm:gap-7 p-5 sm:p-7 md:p-8 rounded-2xl border transition-[background-color,border-color,opacity,box-shadow] duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--c-primary)] ${
                       isActive
                         ? "bg-white border-[rgba(var(--c-primary-rgb),0.18)] shadow-[0_18px_40px_-28px_rgba(28,27,26,0.22)] opacity-100"
                         : "bg-[var(--c-bg-alt)]/80 border-[rgba(var(--c-primary-rgb),0.08)] opacity-75 hover:opacity-100 hover:bg-white hover:border-[rgba(var(--c-primary-rgb),0.18)]"
                     }`}
                   >
-                    <div className="flex flex-col gap-5">
-                      <div className="flex items-center justify-between gap-4">
+                    <div className="flex flex-col gap-4 sm:gap-5">
+                      <div className="flex items-center justify-between gap-3">
                         <StarRow count={review.rating} />
-                        <span className="text-[0.8rem] text-[var(--c-text-muted)] font-normal">
+                        <span className="text-[0.78rem] sm:text-[0.8rem] text-[var(--c-text-muted)] font-normal shrink-0">
                           {review.date}
                         </span>
                       </div>
 
-                      <p className="text-[0.96rem] sm:text-[0.99rem] text-[var(--c-text-main)] font-normal leading-[1.68]">
+                      <p className="text-[0.94rem] sm:text-[0.99rem] text-[var(--c-text-main)] font-normal leading-[1.68]">
                         {review.text}
                       </p>
                     </div>
 
-                    <div className="flex items-center justify-between gap-4 pt-4 border-t border-[rgba(var(--c-primary-rgb),0.08)]">
-                      <span className="text-[0.92rem] font-medium text-[var(--c-text-main)]">
+                    <div className="flex items-center justify-between gap-3 pt-4 border-t border-[rgba(var(--c-primary-rgb),0.08)]">
+                      <span className="min-w-0 text-[0.9rem] sm:text-[0.92rem] font-medium text-[var(--c-text-main)]">
                         {review.author}
                       </span>
 

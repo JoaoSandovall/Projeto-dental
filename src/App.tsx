@@ -105,7 +105,7 @@ export default function App() {
         ) : displayPath.includes("especialista") ? (
           <SpecialistPage />
         ) : (
-          <>
+          <main>
             <Hero goTo={goTo} />
             <About />
             <Methodology />
@@ -115,7 +115,7 @@ export default function App() {
             <FAQ />
             <Location />
             <Contact />
-          </>
+          </main>
         )}
       </div>
       

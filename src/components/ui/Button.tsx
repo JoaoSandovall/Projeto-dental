@@ -38,15 +38,21 @@ export function Button({
     <>
       <span className="button-text">
         {safeText}
-        <div className="arrow" />
+        <span aria-hidden="true" className="arrow" />
       </span>
-      <div className="circle" />
+      <span aria-hidden="true" className="circle" />
     </>
   );
 
   if (as === "a") {
     return (
-      <a href={href} target={target} onClick={onClick} className={combinedClass}>
+      <a
+        href={href}
+        target={target}
+        rel={target === "_blank" ? "noopener noreferrer" : undefined}
+        onClick={onClick}
+        className={combinedClass}
+      >
         {content}
       </a>
     );

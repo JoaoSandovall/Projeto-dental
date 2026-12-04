@@ -19,13 +19,13 @@ export function Infrastructure() {
   const [active, setActive] = useState(0);
 
   return (
-    <section id="infraestrutura" className="scroll-mt-20 md:scroll-mt-24 py-16 sm:py-24 md:py-32 bg-[var(--c-dark-base)] overflow-hidden">
-      <div className="max-w-[1440px] mx-auto px-6 md:px-10 lg:px-20">
+    <section id="infraestrutura" className="scroll-mt-20 sm:scroll-mt-24 xl:scroll-mt-28 py-16 sm:py-24 md:py-32 bg-[var(--c-dark-base)] overflow-x-clip">
+      <div className="max-w-[1440px] mx-auto px-5 sm:px-6 md:px-10 lg:px-12 xl:px-20">
         
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 sm:gap-10 mb-12 sm:mb-16 md:mb-24">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 sm:gap-10 mb-12 sm:mb-16 md:mb-20">
           <div className="max-w-2xl">
             <h2 
-              className="text-[clamp(2.4rem,1.4rem+3.4vw,4.9rem)] leading-[1.0] text-white font-normal tracking-[-0.028em] mb-6 md:mb-8"
+              className="text-[clamp(2.3rem,1.4rem+3.4vw,4.9rem)] leading-[1.0] text-white font-normal tracking-[-0.028em] mb-6 md:mb-8"
               style={serif}
             >
               {title1} <br/>
@@ -36,7 +36,7 @@ export function Infrastructure() {
             </p>
           </div>
           
-          <div className="flex flex-col gap-3 sm:gap-4 lg:text-right max-w-xs">
+          <div className="flex flex-col gap-3 sm:gap-4 lg:text-right max-w-md lg:max-w-xs">
             <span className="text-[var(--c-accent)] text-[0.875rem] font-medium tracking-[-0.005em]">
               {eyebrow}
             </span>
@@ -47,13 +47,23 @@ export function Infrastructure() {
           </div>
         </div>
 
-        <div className="flex flex-col md:flex-row w-full h-[640px] sm:h-[720px] md:h-[75vh] gap-2.5 md:gap-4">
+        <div className="flex flex-col md:flex-row w-full h-[620px] sm:h-[680px] md:h-[clamp(440px,62dvh,660px)] gap-2.5 md:gap-3.5 lg:gap-4">
           {photos.map((photo, index) => {
             const isActive = active === index;
             return (
               <div
                 key={index}
+                role="button"
+                tabIndex={0}
+                aria-expanded={isActive}
+                aria-label={`${photo.alt} — expandir imagem`}
                 onClick={() => setActive(index)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    setActive(index);
+                  }
+                }}
                 onPointerEnter={(e) => {
                   if (e.pointerType === "mouse") setActive(index);
                 }}
@@ -61,7 +71,7 @@ export function Infrastructure() {
                   flex: isActive ? 5 : 1,
                   transition: "flex 550ms cubic-bezier(0.22, 1, 0.36, 1)",
                 }}
-                className="relative overflow-hidden rounded-2xl md:rounded-[2rem] cursor-pointer group bg-[var(--c-dark-base)] border border-white/5"
+                className="relative overflow-hidden rounded-2xl md:rounded-[2rem] cursor-pointer group bg-[var(--c-dark-base)] border border-white/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--c-accent)]"
               >
                 <img
                   src={photo.img}
@@ -81,13 +91,19 @@ export function Infrastructure() {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent opacity-85 pointer-events-none" />
                 <div className="absolute inset-0 bg-black/40 group-hover:bg-transparent transition-colors duration-500 pointer-events-none" />
 
-                <div className="absolute inset-0 p-5 sm:p-6 md:p-8 flex flex-col justify-end pointer-events-none">
+                <div className="absolute inset-0 p-5 sm:p-6 md:p-7 flex flex-col justify-end pointer-events-none">
                   
-                  {/* Número no topo (desktop sempre, mobile quando ativo) */}
-                  <div className={`absolute top-5 left-5 sm:top-6 sm:left-6 md:top-8 md:left-8 ${isActive ? "block" : "hidden md:block"}`}>
+                  {/* Número no topo: centralizado nas fatias estreitas do tablet/desktop e alinhado à esquerda quando ativo */}
+                  <div
+                    className={`absolute ${
+                      isActive
+                        ? "top-5 left-5 sm:top-6 sm:left-6 md:top-7 md:left-7 block"
+                        : "hidden md:block md:top-7 md:left-1/2 md:-translate-x-1/2"
+                    }`}
+                  >
                     <span 
                       className={`text-[0.8rem] font-normal tabular-nums transition-colors duration-500 ${
-                        isActive ? "text-[var(--c-accent)]" : "text-white/45"
+                        isActive ? "text-[var(--c-accent)]" : "text-white/55"
                       }`}
                     >
                       0{index + 1}
@@ -96,16 +112,16 @@ export function Infrastructure() {
 
                   {/* Barra compacta no mobile quando a fatia está recolhida */}
                   {!isActive && (
-                    <div className="md:hidden absolute inset-0 px-5 flex items-center justify-between">
-                      <div className="flex items-center gap-3">
-                        <span className="text-[0.8rem] font-normal tabular-nums text-[var(--c-accent)]/85">
+                    <div className="md:hidden absolute inset-0 px-5 flex items-center justify-between gap-3">
+                      <div className="flex items-center gap-3 min-w-0">
+                        <span className="text-[0.8rem] font-normal tabular-nums text-[var(--c-accent)]/85 shrink-0">
                           0{index + 1}
                         </span>
-                        <span className="text-white/90 text-[1.05rem] font-normal tracking-[-0.01em]" style={serif}>
+                        <span className="text-white/90 text-[1.02rem] sm:text-[1.08rem] font-normal tracking-[-0.01em] truncate" style={serif}>
                           {photo.alt}
                         </span>
                       </div>
-                      <span className="text-white/50 text-sm font-normal">+</span>
+                      <span className="text-white/55 text-sm font-normal shrink-0" aria-hidden="true">+</span>
                     </div>
                   )}
 
@@ -119,7 +135,7 @@ export function Infrastructure() {
                         className="flex flex-col gap-1 sm:gap-1.5"
                       >
                         <h3 
-                          className="text-white text-[1.55rem] md:text-[1.9rem] font-normal tracking-[-0.015em] sm:whitespace-nowrap"
+                          className="text-white text-[1.45rem] sm:text-[1.6rem] lg:text-[1.9rem] leading-[1.12] font-normal tracking-[-0.015em]"
                           style={serif}
                         >
                           {photo.alt}
@@ -136,7 +152,7 @@ export function Infrastructure() {
           })}
         </div>
 
-        <div className="mt-8 sm:mt-12 flex items-center justify-between border-t border-white/10 pt-5 sm:pt-6 gap-4">
+        <div className="mt-8 sm:mt-12 flex flex-wrap items-center justify-between border-t border-white/10 pt-5 sm:pt-6 gap-x-4 gap-y-2">
           <span className="text-white/45 text-[0.82rem] font-normal">
             {footerLeft}
           </span>
