@@ -1,11 +1,18 @@
 import { useEffect, useRef, useState } from "react";
 
 export function useCountUp(target: number, duration = 2500, startDelay = 50) {
-  const [value, setValue] = useState(0);
+  const prefersReduced =
+    typeof window !== "undefined" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const [value, setValue] = useState(prefersReduced ? target : 0);
   const ref = useRef<HTMLDivElement>(null);
-  const started = useRef(false);
+  const started = useRef(prefersReduced);
 
   useEffect(() => {
+    if (prefersReduced) {
+      setValue(target);
+      return;
+    }
     const el = ref.current;
     if (!el) return;
 

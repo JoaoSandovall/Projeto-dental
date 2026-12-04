@@ -25,25 +25,25 @@ export function Infrastructure() {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 sm:gap-10 mb-12 sm:mb-16 md:mb-24">
           <div className="max-w-2xl">
             <h2 
-              className="text-[clamp(2.6rem,8vw,6rem)] md:text-[clamp(3rem,6vw,6rem)] leading-[0.92] text-white font-light tracking-tighter mb-6 md:mb-8"
+              className="text-[clamp(2.4rem,1.4rem+3.4vw,4.9rem)] leading-[1.0] text-white font-normal tracking-[-0.028em] mb-6 md:mb-8"
               style={serif}
             >
               {title1} <br/>
-              <em className="italic text-[var(--c-accent)]">{title2}</em>
+              <em className="italic font-normal text-white/85">{title2}</em>
             </h2>
-            <p className="text-white/60 text-base sm:text-lg md:text-xl font-light leading-[1.75] max-w-md">
+            <p className="text-white/75 text-base sm:text-[1.08rem] md:text-[1.15rem] font-normal leading-[1.68] max-w-md">
               "{quote}"
             </p>
           </div>
           
           <div className="flex flex-col gap-3 sm:gap-4 lg:text-right max-w-xs">
-            <span className="text-[var(--c-accent)] text-xs tracking-[0.3em] uppercase font-medium">
+            <span className="text-[var(--c-accent)] text-[0.875rem] font-medium tracking-[-0.005em]">
               {eyebrow}
             </span>
-            <p className="text-white/40 text-sm font-light leading-[1.75]">
+            <p className="text-white/55 text-[0.9rem] font-normal leading-[1.68]">
               {supporting}
             </p>
-            <div className="h-[1px] w-full bg-white/10 mt-2" />
+            <div className="h-[1px] w-full bg-white/12 mt-2" />
           </div>
         </div>
 
@@ -86,8 +86,8 @@ export function Infrastructure() {
                   {/* Número no topo (desktop sempre, mobile quando ativo) */}
                   <div className={`absolute top-5 left-5 sm:top-6 sm:left-6 md:top-8 md:left-8 ${isActive ? "block" : "hidden md:block"}`}>
                     <span 
-                      className={`text-xs font-mono tracking-widest transition-colors duration-500 ${
-                        isActive ? "text-[var(--c-accent)]" : "text-white/40"
+                      className={`text-[0.8rem] font-normal tabular-nums transition-colors duration-500 ${
+                        isActive ? "text-[var(--c-accent)]" : "text-white/45"
                       }`}
                     >
                       0{index + 1}
@@ -98,14 +98,14 @@ export function Infrastructure() {
                   {!isActive && (
                     <div className="md:hidden absolute inset-0 px-5 flex items-center justify-between">
                       <div className="flex items-center gap-3">
-                        <span className="text-xs font-mono tracking-widest text-[var(--c-accent)]/80">
+                        <span className="text-[0.8rem] font-normal tabular-nums text-[var(--c-accent)]/85">
                           0{index + 1}
                         </span>
-                        <span className="text-white/85 text-base font-light tracking-wide" style={serif}>
+                        <span className="text-white/90 text-[1.05rem] font-normal tracking-[-0.01em]" style={serif}>
                           {photo.alt}
                         </span>
                       </div>
-                      <span className="text-white/40 text-xs font-mono">+</span>
+                      <span className="text-white/50 text-sm font-normal">+</span>
                     </div>
                   )}
 
@@ -116,15 +116,15 @@ export function Infrastructure() {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: 10 }}
                         transition={{ duration: 0.3, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-                        className="flex flex-col gap-1.5 sm:gap-2"
+                        className="flex flex-col gap-1 sm:gap-1.5"
                       >
                         <h3 
-                          className="text-white text-2xl md:text-3xl font-light sm:whitespace-nowrap"
+                          className="text-white text-[1.55rem] md:text-[1.9rem] font-normal tracking-[-0.015em] sm:whitespace-nowrap"
                           style={serif}
                         >
                           {photo.alt}
                         </h3>
-                        <span className="text-white/50 text-[0.68rem] sm:text-xs tracking-[0.2em] uppercase">
+                        <span className="text-white/65 text-[0.82rem] font-normal">
                           {detailsLabel}
                         </span>
                       </m.div>
@@ -137,10 +137,10 @@ export function Infrastructure() {
         </div>
 
         <div className="mt-8 sm:mt-12 flex items-center justify-between border-t border-white/10 pt-5 sm:pt-6 gap-4">
-          <span className="text-white/30 text-[0.62rem] sm:text-[0.65rem] tracking-[0.28em] sm:tracking-[0.3em] uppercase font-medium">
+          <span className="text-white/45 text-[0.82rem] font-normal">
             {footerLeft}
           </span>
-          <span className="text-white/30 text-[0.62rem] sm:text-[0.65rem] tracking-[0.28em] sm:tracking-[0.3em] uppercase font-medium text-right">
+          <span className="text-white/45 text-[0.82rem] font-normal text-right">
             {footerRight}
           </span>
         </div>

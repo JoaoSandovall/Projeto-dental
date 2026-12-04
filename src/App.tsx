@@ -4,6 +4,7 @@ import { Hero } from "./components/sections/Hero";
 import { About } from "./components/sections/About";
 import { Methodology } from "./components/sections/Methodology";
 import { Infrastructure } from "./components/sections/Infrastructure";
+import { Reviews } from "./components/sections/Reviews";
 import { ResultsCTA } from "./components/sections/ResultsCTA";
 import { FAQ } from "./components/sections/FAQ";
 import { Location } from "./components/sections/Location";
@@ -109,6 +110,7 @@ export default function App() {
             <About />
             <Methodology />
             <Infrastructure />
+            <Reviews />
             <ResultsCTA />
             <FAQ />
             <Location />

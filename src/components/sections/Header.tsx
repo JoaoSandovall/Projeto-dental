@@ -121,9 +121,9 @@ export function Header({ goTo }: { goTo: (id: string) => void }) {
                 alt="Logo"
                 className="h-10 xl:h-12 w-auto object-contain"
               />
-              <div className="hidden xl:flex flex-col text-[var(--c-text-main)] tracking-tight text-left" style={serif}>
-                <span className="text-[1.25rem] leading-[1.1]">Vivere</span>
-                <span className="text-[1.25rem] leading-[1.1]">Odontologia</span>
+              <div className="hidden xl:flex flex-col text-[var(--c-text-main)] tracking-[-0.02em] text-left font-normal" style={serif}>
+                <span className="text-[1.18rem] leading-[1.08]">Vivere</span>
+                <span className="text-[1.18rem] leading-[1.08]">Odontologia</span>
               </div>
             </m.button>
             
@@ -133,7 +133,7 @@ export function Header({ goTo }: { goTo: (id: string) => void }) {
               style={{ maxWidth: scrolled ? "52px" : "1200px" }} 
             />
 
-            <nav aria-label="Navegação Principal" className="flex items-center gap-7 xl:gap-10 shrink-0">
+            <nav aria-label="Navegação Principal" className="flex items-center gap-6 xl:gap-9 shrink-0">
               {navLinks.map((link) => (
                 <m.button 
                   variants={itemVariants as any}
@@ -141,7 +141,7 @@ export function Header({ goTo }: { goTo: (id: string) => void }) {
                   onMouseEnter={link.isPage ? () => preloadRoute(link.href) : undefined}
                   onTouchStart={link.isPage ? () => preloadRoute(link.href) : undefined}
                   onClick={() => handleNav(link.href, link.isPage)} 
-                  className="text-[0.68rem] xl:text-[0.72rem] tracking-[0.22em] uppercase font-medium transition-colors duration-300 whitespace-nowrap cursor-pointer text-[var(--c-text-muted)] hover:text-[var(--c-text-main)]"
+                  className="text-[0.875rem] xl:text-[0.9rem] tracking-[-0.005em] font-normal transition-colors duration-300 whitespace-nowrap cursor-pointer text-[var(--c-text-muted)] hover:text-[var(--c-text-main)]"
                 >
                   {link.label}
                 </m.button>
@@ -157,7 +157,7 @@ export function Header({ goTo }: { goTo: (id: string) => void }) {
             <m.button
               variants={itemVariants as any}
               onClick={() => handleNav("contato", false)}
-              className="px-6 xl:px-8 py-2.5 xl:py-3 text-[0.65rem] xl:text-[0.7rem] font-medium rounded-full uppercase tracking-[0.22em] whitespace-nowrap shrink-0 cursor-pointer border bg-[var(--c-primary)] text-white hover:bg-[var(--c-primary-hover)] border-[var(--c-primary)] transition-colors duration-300 shadow-sm"
+              className="px-6 xl:px-7 py-2.5 text-[0.85rem] font-medium rounded-full tracking-[-0.005em] whitespace-nowrap shrink-0 cursor-pointer border bg-[var(--c-primary)] text-white hover:bg-[var(--c-primary-hover)] border-[var(--c-primary)] transition-colors duration-300 shadow-sm"
             >
               Agendar Consulta
             </m.button>
@@ -171,9 +171,9 @@ export function Header({ goTo }: { goTo: (id: string) => void }) {
                 alt="Logo"
                 className="h-9 md:h-10 w-auto object-contain"
               />
-              <div className="flex flex-col text-[var(--c-text-main)] tracking-tight" style={serif}>
-                <span className="text-[1.15rem] sm:text-[1.2rem] leading-[1.05]">Vivere</span>
-                <span className="text-[1.15rem] sm:text-[1.2rem] leading-[1.05]">Odontologia</span>
+              <div className="flex flex-col text-[var(--c-text-main)] tracking-[-0.02em] font-normal" style={serif}>
+                <span className="text-[1.1rem] sm:text-[1.15rem] leading-[1.06]">Vivere</span>
+                <span className="text-[1.1rem] sm:text-[1.15rem] leading-[1.06]">Odontologia</span>
               </div>
             </button>
             <div className="relative z-20 -mr-2 flex items-center justify-center min-w-[44px] min-h-[44px]">
@@ -201,28 +201,22 @@ export function Header({ goTo }: { goTo: (id: string) => void }) {
               className="lg:hidden w-full bg-[#FFFFFF] shadow-2xl border-t border-[rgba(var(--c-primary-rgb),0.06)] overflow-hidden"
             >
               <div className="py-4 px-6 pb-[max(2rem,env(safe-area-inset-bottom,2rem))] flex flex-col max-h-[calc(100dvh-72px)] overflow-y-auto">
-                {navLinks.map((link, idx) => (
+                {navLinks.map((link) => (
                   <m.button 
                     variants={mobileLinkVariants as any}
                     key={link.href} 
                     onTouchStart={link.isPage ? () => preloadRoute(link.href) : undefined}
                     onClick={() => handleNav(link.href, link.isPage)} 
                     style={serif}
-                    className="group w-full flex items-center justify-between text-left text-[1.45rem] text-[var(--c-text-main)] py-3.5 border-b border-[rgba(var(--c-primary-rgb),0.08)] tracking-wide cursor-pointer active:text-[var(--c-accent)] transition-colors"
+                    className="group w-full flex items-center justify-between text-left text-[1.45rem] font-normal text-[var(--c-text-main)] py-3.5 border-b border-[rgba(var(--c-primary-rgb),0.08)] tracking-[-0.015em] cursor-pointer active:text-[var(--c-accent)] transition-colors"
                   >
-                    <span className="flex items-baseline gap-3.5">
-                      <span className="font-mono text-[0.65rem] text-[var(--c-accent)] tracking-widest">
-                        0{idx + 1}
-                      </span>
-                      <span>{link.label}</span>
-                    </span>
-                    <span className="text-[var(--c-accent)] opacity-60 text-base font-sans">→</span>
+                    <span>{link.label}</span>
                   </m.button>
                 ))}
                 <m.button 
                   variants={mobileLinkVariants as any}
                   onClick={() => handleNav("contato", false)} 
-                  className="mt-6 px-5 py-4 text-[0.7rem] font-bold text-center rounded-full uppercase tracking-[0.2em] transition-all bg-[var(--c-primary)] text-white active:scale-[0.98] hover:bg-black cursor-pointer block shadow-md"
+                  className="mt-6 px-5 py-3.5 text-[0.9rem] font-medium text-center rounded-full tracking-[-0.005em] transition-all bg-[var(--c-primary)] text-white active:scale-[0.98] hover:bg-black cursor-pointer block shadow-md"
                 >
                   Agendar Consulta
                 </m.button>

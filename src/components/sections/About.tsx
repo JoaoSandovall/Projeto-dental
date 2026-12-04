@@ -182,7 +182,7 @@ export function About() {
                       transform: isCenter ? "translate3d(0,0,0)" : "translate3d(0,10px,0)",
                     }}
                   >
-                    <h3 className="text-white text-xl md:text-2xl font-light tracking-wide drop-shadow-md" style={serif}>
+                    <h3 className="text-white text-[1.35rem] md:text-[1.6rem] font-normal tracking-[-0.015em] drop-shadow-md" style={serif}>
                       {img.title}
                     </h3>
                   </div>

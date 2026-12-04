@@ -1,78 +1,78 @@
 @import 'tailwindcss';
 
 /* ==========================================
-   FONTES AUTO-HOSPEDADAS (antes: 2 @import do Google Fonts que bloqueavam a renderização)
-   Mesmos arquivos variáveis do Google, servidos do próprio domínio (sem DNS/handshake extra).
-   O navegador só baixa o subset que realmente usar (unicode-range).
+   FONTES AUTO-HOSPEDADAS
+   Newsreader (Production Type — serif editorial com eixo óptico real opsz)
+   + Hanken Grotesk (neo-grotesca neutra de precisão)
    ========================================== */
 @font-face {
-  font-family: 'DM Sans';
+  font-family: 'Hanken Grotesk';
   font-style: normal;
   font-display: swap;
-  font-weight: 300 600;
-  src: url('/fonts/dm-sans-latin-opsz-normal.woff2') format('woff2-variations'), url('/fonts/dm-sans-latin-opsz-normal.woff2') format('woff2');
+  font-weight: 300 700;
+  src: url('/fonts/hanken-grotesk-latin-wght-normal.woff2') format('woff2-variations'), url('/fonts/hanken-grotesk-latin-wght-normal.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: 'DM Sans';
+  font-family: 'Hanken Grotesk';
   font-style: normal;
   font-display: swap;
-  font-weight: 300 600;
-  src: url('/fonts/dm-sans-latin-ext-opsz-normal.woff2') format('woff2-variations'), url('/fonts/dm-sans-latin-ext-opsz-normal.woff2') format('woff2');
+  font-weight: 300 700;
+  src: url('/fonts/hanken-grotesk-latin-ext-wght-normal.woff2') format('woff2-variations'), url('/fonts/hanken-grotesk-latin-ext-wght-normal.woff2') format('woff2');
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
-  font-family: 'DM Sans';
+  font-family: 'Hanken Grotesk';
   font-style: italic;
   font-display: swap;
-  font-weight: 300;
-  src: url('/fonts/dm-sans-latin-opsz-italic.woff2') format('woff2-variations'), url('/fonts/dm-sans-latin-opsz-italic.woff2') format('woff2');
+  font-weight: 300 600;
+  src: url('/fonts/hanken-grotesk-latin-wght-italic.woff2') format('woff2-variations'), url('/fonts/hanken-grotesk-latin-wght-italic.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: 'DM Sans';
+  font-family: 'Hanken Grotesk';
   font-style: italic;
   font-display: swap;
-  font-weight: 300;
-  src: url('/fonts/dm-sans-latin-ext-opsz-italic.woff2') format('woff2-variations'), url('/fonts/dm-sans-latin-ext-opsz-italic.woff2') format('woff2');
+  font-weight: 300 600;
+  src: url('/fonts/hanken-grotesk-latin-ext-wght-italic.woff2') format('woff2-variations'), url('/fonts/hanken-grotesk-latin-ext-wght-italic.woff2') format('woff2');
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
-  font-family: 'Cormorant Garamond';
+  font-family: 'Newsreader';
   font-style: normal;
   font-display: swap;
   font-weight: 300 600;
-  src: url('/fonts/cormorant-garamond-latin-wght-normal.woff2') format('woff2-variations'), url('/fonts/cormorant-garamond-latin-wght-normal.woff2') format('woff2');
+  src: url('/fonts/newsreader-latin-opsz-normal.woff2') format('woff2-variations'), url('/fonts/newsreader-latin-opsz-normal.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: 'Cormorant Garamond';
+  font-family: 'Newsreader';
   font-style: normal;
   font-display: swap;
   font-weight: 300 600;
-  src: url('/fonts/cormorant-garamond-latin-ext-wght-normal.woff2') format('woff2-variations'), url('/fonts/cormorant-garamond-latin-ext-wght-normal.woff2') format('woff2');
+  src: url('/fonts/newsreader-latin-ext-opsz-normal.woff2') format('woff2-variations'), url('/fonts/newsreader-latin-ext-opsz-normal.woff2') format('woff2');
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
-  font-family: 'Cormorant Garamond';
+  font-family: 'Newsreader';
   font-style: italic;
   font-display: swap;
   font-weight: 300 500;
-  src: url('/fonts/cormorant-garamond-latin-wght-italic.woff2') format('woff2-variations'), url('/fonts/cormorant-garamond-latin-wght-italic.woff2') format('woff2');
+  src: url('/fonts/newsreader-latin-opsz-italic.woff2') format('woff2-variations'), url('/fonts/newsreader-latin-opsz-italic.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: 'Cormorant Garamond';
+  font-family: 'Newsreader';
   font-style: italic;
   font-display: swap;
   font-weight: 300 500;
-  src: url('/fonts/cormorant-garamond-latin-ext-wght-italic.woff2') format('woff2-variations'), url('/fonts/cormorant-garamond-latin-ext-wght-italic.woff2') format('woff2');
+  src: url('/fonts/newsreader-latin-ext-opsz-italic.woff2') format('woff2-variations'), url('/fonts/newsreader-latin-ext-opsz-italic.woff2') format('woff2');
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
 @theme {
-  --font-serif: 'Cormorant Garamond', Georgia, serif;
-  --font-sans: 'DM Sans', system-ui, sans-serif;
+  --font-serif: 'Newsreader', Georgia, serif;
+  --font-sans: 'Hanken Grotesk', system-ui, -apple-system, sans-serif;
 }
 
 :root {
@@ -93,9 +93,9 @@
   --c-dark-deep: #050505;
   --c-light-surface: #EAEAEA;
   
-  --c-text-main: #2A2A2A;
-  --c-text-muted: #666666;
-  --c-text-light: #A3A3A3;
+  --c-text-main: #1C1B1A;
+  --c-text-muted: #575552;
+  --c-text-light: #9A9691;
 }
 
 html {
@@ -107,16 +107,20 @@ html {
 body {
   background-color: var(--c-bg);
   color: var(--c-text-main);
-  font-family: 'DM Sans', system-ui, sans-serif;
+  font-family: var(--font-sans);
+  font-size-adjust: from-font;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   -webkit-tap-highlight-color: transparent;
-  font-size: 16px;
+  font-size: 1rem;
   line-height: 1.65;
   overflow-wrap: break-word;
 }
 
 h1, h2, h3, h4 {
   text-wrap: balance;
+  font-optical-sizing: auto;
+  font-size-adjust: from-font;
 }
 
 p, li {
@@ -182,7 +186,7 @@ a, button, [role="button"], input, select, textarea, .cursor-pointer, .nav-link,
 }
 
 /* ==========================================
-   BOTÃO PREMIUM COM SETA (RECONSTRUÍDO E BLINDADO)
+   BOTÃO PREMIUM COM SETA (TIPOGRAFIA EDITORIAL EM SENTENCE CASE)
    ========================================== */
 .custom-learn-more-btn {
   position: relative;
@@ -190,25 +194,24 @@ a, button, [role="button"], input, select, textarea, .cursor-pointer, .nav-link,
   align-items: center;
   justify-content: center;
   min-block-size: 48px;
-  padding: 1rem 1.75rem;
+  padding: 0.9rem 1.75rem;
   border-radius: 999px;
-  font-family: 'DM Sans', sans-serif;
-  font-size: 0.7rem;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
   font-weight: 500;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+  letter-spacing: -0.005em;
+  line-height: 1.2;
   cursor: pointer;
   overflow: hidden;
-  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: color 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.4s cubic-bezier(0.22, 1, 0.36, 1), transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
   z-index: 1;
   text-decoration: none;
 }
 
 @media (min-width: 640px) {
   .custom-learn-more-btn {
-    padding: 1.15rem 2.5rem;
-    font-size: 0.72rem;
-    letter-spacing: 0.24em;
+    padding: 0.95rem 2.15rem;
+    font-size: 0.9rem;
   }
 }
 
@@ -224,10 +227,10 @@ a, button, [role="button"], input, select, textarea, .cursor-pointer, .nav-link,
 
 /* O traço principal da seta */
 .custom-learn-more-btn .arrow {
-  width: 16px;
-  height: 2px;
+  width: 15px;
+  height: 1.5px;
   position: relative;
-  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.4s cubic-bezier(0.22, 1, 0.36, 1);
   border-radius: 2px;
   display: block;
 }
@@ -236,12 +239,12 @@ a, button, [role="button"], input, select, textarea, .cursor-pointer, .nav-link,
 .custom-learn-more-btn .arrow::after {
   content: "";
   position: absolute;
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
   top: 50%;
   right: 1px;
   transform: translateY(-50%) rotate(45deg);
-  border-radius: 1px; /* Suaviza a ponta para não serrilhar */
+  border-radius: 1px;
   transition: border-color 0.4s cubic-bezier(0.22, 1, 0.36, 1);
   transform-origin: center;
 }
@@ -252,7 +255,7 @@ a, button, [role="button"], input, select, textarea, .cursor-pointer, .nav-link,
   top: 50%;
   left: 50%;
   width: 120%;
-  padding-top: 120%; /* Força um círculo perfeito e expansível */
+  padding-top: 120%;
   border-radius: 50%;
   transform: translate(-50%, -50%) scale(0);
   transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
@@ -264,7 +267,7 @@ a, button, [role="button"], input, select, textarea, .cursor-pointer, .nav-link,
   transform: translate(-50%, -50%) scale(1);
 }
 .custom-learn-more-btn:hover .arrow {
-  transform: translateX(6px);
+  transform: translateX(5px);
 }
 .custom-learn-more-btn:active {
   transform: scale(0.97);
@@ -274,14 +277,14 @@ a, button, [role="button"], input, select, textarea, .cursor-pointer, .nav-link,
    TEMA LIGHT (Fundo Branco, Borda e Texto Escuros)
    ========================================== */
 .custom-btn-light {
-  border: 1.5px solid var(--c-primary);
+  border: 1px solid rgba(var(--c-primary-rgb), 0.75);
   color: var(--c-primary);
 }
 .custom-btn-light .circle { background-color: var(--c-primary); }
 .custom-btn-light .arrow { background-color: var(--c-primary); }
 .custom-btn-light .arrow::after {
-  border-right: 2px solid var(--c-primary);
-  border-top: 2px solid var(--c-primary);
+  border-right: 1.5px solid var(--c-primary);
+  border-top: 1.5px solid var(--c-primary);
 }
 .custom-btn-light:hover {
   color: #fff;
@@ -294,14 +297,14 @@ a, button, [role="button"], input, select, textarea, .cursor-pointer, .nav-link,
    TEMA DARK (Fundo Escuro, Borda e Texto Brancos)
    ========================================== */
 .custom-btn-dark {
-  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.38);
   color: #fff;
 }
 .custom-btn-dark .circle { background-color: #fff; }
 .custom-btn-dark .arrow { background-color: #fff; }
 .custom-btn-dark .arrow::after {
-  border-right: 2px solid #fff;
-  border-top: 2px solid #fff;
+  border-right: 1.5px solid #fff;
+  border-top: 1.5px solid #fff;
 }
 .custom-btn-dark:hover {
   color: var(--c-primary);
@@ -313,13 +316,12 @@ a, button, [role="button"], input, select, textarea, .cursor-pointer, .nav-link,
 
 /* ==========================================
    FOOTER — ÍCONES SOCIAIS
-   (antes era um <style> injetado pelo componente a cada render; agora vai no CSS principal)
    ========================================== */
 .footer-social-list { list-style: none; padding: 0; margin: 0; display: flex; align-items: center; }
 .footer-social-list li::after { content: ""; display: block; height: 0px; transition: height 0.3s ease-in-out; pointer-events: none; }
 .footer-social-list li:hover::after { height: 10px; }
 .footer-social-list .icon-content { margin-right: 12px; position: relative; }
-.footer-social-list .icon-content .tooltip { position: absolute; bottom: -32px; left: 50%; transform: translateX(-50%); color: #fff; padding: 4px 8px; border-radius: 4px; opacity: 0; pointer-events: none; visibility: hidden; font-size: 12px; transition: all 0.3s ease; white-space: nowrap; z-index: 10; }
+.footer-social-list .icon-content .tooltip { position: absolute; bottom: -32px; left: 50%; transform: translateX(-50%); color: #fff; padding: 4px 8px; border-radius: 4px; opacity: 0; pointer-events: none; visibility: hidden; font-size: 0.75rem; transition: all 0.3s ease; white-space: nowrap; z-index: 10; }
 .footer-social-list .icon-content:hover .tooltip { opacity: 1; visibility: visible; bottom: -38px; }
 .footer-social-list .icon-content a { position: relative; overflow: hidden; display: flex; justify-content: center; align-items: center; width: 42px; height: 42px; border-radius: 50%; color: #fff; background-color: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); transition: all 0.3s ease-in-out; }
 .footer-social-list .icon-content a:hover { box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3); color: white; border-color: transparent; }
@@ -332,3 +334,81 @@ a, button, [role="button"], input, select, textarea, .cursor-pointer, .nav-link,
 .footer-social-list .icon-content a[data-social="whatsapp"] ~ .tooltip { background-color: #25D366; }
 .footer-social-list .icon-content a[data-social="facebook"] .filled,
 .footer-social-list .icon-content a[data-social="facebook"] ~ .tooltip { background-color: #1877F2; }
+
+/* ==========================================
+   CARROSSEL DE AVALIAÇÕES (NATIVE SCROLL-SNAP + LOOP CONTÍNUO)
+   ========================================== */
+.reviews-carousel-track {
+  --slide-w: min(82vw, 380px);
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  touch-action: manipulation;
+  padding-inline: calc(50% - var(--slide-w) / 2);
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+@media (min-width: 640px) {
+  .reviews-carousel-track {
+    --slide-w: 380px;
+  }
+}
+
+@media (min-width: 768px) {
+  .reviews-carousel-track {
+    --slide-w: 400px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .reviews-carousel-track {
+    --slide-w: 420px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .reviews-carousel-track {
+    --slide-w: 436px;
+  }
+}
+
+.reviews-carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reviews-carousel-track {
+    scroll-behavior: smooth;
+  }
+}
+
+.reviews-carousel-slide {
+  flex: 0 0 var(--slide-w);
+  scroll-snap-align: center;
+}
+
+/* Estacionamento contínuo das extremidades via CSS order (sem clonar nós no DOM) */
+.reviews-carousel-track[data-loop-mode="dual"] > :nth-child(-n + 2) {
+  order: clamp(0, var(--current) - (var(--children-count, sibling-count()) - 4), 1);
+}
+
+.reviews-carousel-track[data-loop-mode="dual"] > :nth-last-child(-n + 2) {
+  order: calc(-1 * clamp(0, 3 - var(--current), 1));
+}
+
+.reviews-carousel-track[data-loop-mode="single"] > :first-child {
+  order: clamp(0, var(--current) - (var(--children-count, sibling-count()) - 3), 1);
+}
+
+.reviews-carousel-track[data-loop-mode="single"] > :last-child {
+  order: calc(-1 * clamp(0, 2 - var(--current), 1));
+}
+
+@media (min-width: 768px) {
+  .reviews-carousel-mask {
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 5.5%, #000 94.5%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 5.5%, #000 94.5%, transparent 100%);
+  }
+}

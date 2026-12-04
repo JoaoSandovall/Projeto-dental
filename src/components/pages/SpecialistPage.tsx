@@ -72,14 +72,14 @@ export function SpecialistPage() {
             className="absolute bottom-6 sm:bottom-8 left-6 md:left-12 right-6 md:right-12 flex items-end justify-between gap-4 z-20 pointer-events-none"
           >
             <div className="text-white/95">
-              <p className="text-[0.62rem] sm:text-[0.65rem] uppercase tracking-[0.28em] sm:tracking-[0.3em] font-medium text-[var(--c-accent)] mb-1.5 sm:mb-2">
+              <p className="text-[0.82rem] font-medium text-[var(--c-accent)] mb-1">
                 {hero.badge}
               </p>
-              <p className="text-xs sm:text-sm md:text-base font-light uppercase tracking-[0.22em]">
+              <p style={serif} className="text-[1.4rem] sm:text-[1.65rem] md:text-[1.85rem] font-normal tracking-[-0.02em] leading-[1.1]">
                 {dr.name}
               </p>
             </div>
-            <div className="text-white/55 text-[0.62rem] sm:text-[0.65rem] font-mono tracking-widest uppercase text-right shrink-0">
+            <div className="text-white/65 text-[0.82rem] font-normal text-right shrink-0">
               {dr.cro}
             </div>
           </m.div>
@@ -105,15 +105,15 @@ export function SpecialistPage() {
                   >
                     <div className={`w-full md:w-1/2 flex flex-col ${isEven ? "md:items-end md:text-right" : "md:items-start md:text-left"} pl-8 sm:pl-12 md:pl-0`}>
                       <span 
-                        className="text-[clamp(3.5rem,12vw,9rem)] md:text-[clamp(4.5rem,8vw,9rem)] leading-none text-[var(--c-primary)] font-light tracking-tighter mb-3 sm:mb-4 select-none"
+                        className="text-[clamp(3.2rem,2rem+4.5vw,7rem)] leading-none text-[var(--c-primary)] font-normal tracking-[-0.03em] tabular-nums mb-3 sm:mb-4 select-none"
                         style={serif}
                       >
                         {item.year}
                       </span>
-                      <h3 className="text-[0.8rem] sm:text-[0.85rem] md:text-[0.95rem] text-[var(--c-text-main)] font-medium tracking-[0.25em] uppercase mb-3 sm:mb-4">
+                      <h3 className="text-[1.2rem] sm:text-[1.3rem] md:text-[1.45rem] text-[var(--c-text-main)] font-medium tracking-[-0.015em] mb-3">
                         {item.title}
                       </h3>
-                      <p className="text-[var(--c-text-muted)] text-[0.95rem] md:text-base font-light leading-[1.75] max-w-sm">
+                      <p className="text-[var(--c-text-muted)] text-[0.98rem] md:text-[1.02rem] font-normal leading-[1.68] max-w-sm">
                         {item.desc}
                       </p>
                     </div>

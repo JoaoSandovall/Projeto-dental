@@ -33,8 +33,8 @@ function BeforeAfterSlider({ beforeImg, afterImg, labelBefore, labelAfter }: { b
         aria-label="Controle deslizante de antes e depois"
       />
       
-      <div className="absolute bottom-4 left-4 sm:bottom-5 sm:left-5 bg-black/45 backdrop-blur-md border border-white/20 text-[#FFFFFF] text-[0.58rem] sm:text-[0.6rem] font-medium tracking-[0.18em] sm:tracking-[0.2em] uppercase px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full pointer-events-none">{labelBefore}</div>
-      <div className="absolute bottom-4 right-4 sm:bottom-5 sm:right-5 bg-[rgba(var(--c-primary-rgb),0.75)] backdrop-blur-md border border-white/20 text-[#FFFFFF] text-[0.58rem] sm:text-[0.6rem] font-medium tracking-[0.18em] sm:tracking-[0.2em] uppercase px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full pointer-events-none">{labelAfter}</div>
+      <div className="absolute bottom-4 left-4 sm:bottom-5 sm:left-5 bg-black/55 backdrop-blur-md border border-white/20 text-[#FFFFFF] text-[0.75rem] font-medium px-3.5 py-1.5 rounded-full pointer-events-none">{labelBefore}</div>
+      <div className="absolute bottom-4 right-4 sm:bottom-5 sm:right-5 bg-[rgba(var(--c-primary-rgb),0.82)] backdrop-blur-md border border-white/20 text-[#FFFFFF] text-[0.75rem] font-medium px-3.5 py-1.5 rounded-full pointer-events-none">{labelAfter}</div>
     </div>
   );
 }
@@ -48,14 +48,14 @@ export function ResultsPage({ goTo }: { goTo: (id: string) => void }) {
         <div className="max-w-[1360px] mx-auto px-4 md:px-8 w-full pt-4 sm:pt-8 md:pt-[4rem]">
           <div className="bg-[var(--c-primary)] w-full rounded-[2rem] md:rounded-[3rem] pt-12 pb-28 sm:pt-16 sm:pb-32 md:pt-24 md:pb-44 px-5 sm:px-6 md:px-10 text-center shadow-2xl relative z-10 flex flex-col items-center">
             <div className="anim-fade-up">
-              <span className="inline-block font-['DM_Sans',sans-serif] text-[0.65rem] sm:text-[0.68rem] font-medium tracking-[0.28em] uppercase text-[var(--c-accent)] pb-1 border-b border-[rgba(var(--c-accent-rgb),0.4)] mb-5 sm:mb-6">
+              <span className="inline-block text-[0.875rem] font-medium text-[var(--c-accent)] pb-1 border-b border-[rgba(var(--c-accent-rgb),0.35)] mb-5 sm:mb-6">
                 {results_page.eyebrow}
               </span>
-              <h1 style={{ ...serif }} className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl text-[#FFFFFF] font-light tracking-tighter leading-[1.02] max-w-4xl mx-auto">
-                {results_page.title1} <em className="italic text-[var(--c-accent)]">{results_page.title2}</em>
+              <h1 style={serif} className="text-[clamp(2.25rem,1.4rem+3.2vw,4.5rem)] text-[#FFFFFF] font-normal tracking-[-0.028em] leading-[1.04] max-w-4xl mx-auto">
+                {results_page.title1} <em className="italic font-normal text-white/85">{results_page.title2}</em>
               </h1>
-              <p className="text-[#FFFFFF]/80 max-w-xl mx-auto mt-5 sm:mt-6 font-light text-[0.95rem] sm:text-[1.05rem] leading-[1.75]">
-                {results_page.p1} <strong className="font-medium text-white">{results_page.p_bold1}</strong>{results_page.p2} <strong className="font-medium text-white">{results_page.p_bold2}</strong> {results_page.p3}
+              <p className="text-[#FFFFFF]/80 max-w-xl mx-auto mt-5 sm:mt-6 font-normal text-[0.98rem] sm:text-[1.05rem] leading-[1.68]">
+                {results_page.p1} <strong className="font-semibold text-white">{results_page.p_bold1}</strong>{results_page.p2} <strong className="font-semibold text-white">{results_page.p_bold2}</strong> {results_page.p3}
               </p>
             </div>
           </div>
@@ -73,25 +73,25 @@ export function ResultsPage({ goTo }: { goTo: (id: string) => void }) {
                 />
                 <div className="pt-6 sm:pt-8 px-4 sm:px-5 pb-4 sm:pb-5 flex flex-col flex-grow">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 mb-6 sm:mb-8">
-                    <h3 style={{ ...serif }} className="text-2xl md:text-[1.85rem] font-light tracking-tight leading-[1.08] text-[var(--c-text-main)]">{item.category}</h3>
-                    <span className="text-[var(--c-accent)] text-[0.65rem] uppercase tracking-[0.22em] border border-[rgba(var(--c-accent-rgb),0.4)] px-4 py-1.5 sm:py-2 rounded-full font-medium w-max">
+                    <h3 style={serif} className="text-[1.5rem] md:text-[1.75rem] font-normal tracking-[-0.02em] leading-[1.1] text-[var(--c-text-main)]">{item.category}</h3>
+                    <span className="text-[var(--c-accent-hover)] text-[0.8rem] border border-[rgba(var(--c-accent-rgb),0.45)] px-3.5 py-1.5 rounded-full font-medium w-max">
                       {item.duration}
                     </span>
                   </div>
                   
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 mb-8 sm:mb-10 flex-grow border-l-2 border-[rgba(var(--c-primary-rgb),0.15)] pl-4 sm:pl-6">
                     <div>
-                      <h4 className="text-[0.65rem] uppercase tracking-[0.25em] text-[var(--c-text-muted)] font-medium mb-2 sm:mb-3">{results_page.labelChallenge}</h4>
-                      <p className="text-[var(--c-text-main)] font-light text-[0.95rem] leading-[1.75]">"{item.complaint}"</p>
+                      <h4 className="text-[0.82rem] text-[var(--c-text-muted)] font-medium mb-2 sm:mb-2.5">{results_page.labelChallenge}</h4>
+                      <p className="text-[var(--c-text-main)] font-normal text-[0.95rem] leading-[1.68]">"{item.complaint}"</p>
                     </div>
                     <div>
-                      <h4 className="text-[0.65rem] uppercase tracking-[0.25em] text-[var(--c-accent)] font-medium mb-2 sm:mb-3">{results_page.labelSolution}</h4>
-                      <p className="text-[var(--c-text-main)] font-light text-[0.95rem] leading-[1.75]">{item.procedure}</p>
+                      <h4 className="text-[0.82rem] text-[var(--c-accent-hover)] font-medium mb-2 sm:mb-2.5">{results_page.labelSolution}</h4>
+                      <p className="text-[var(--c-text-main)] font-normal text-[0.95rem] leading-[1.68]">{item.procedure}</p>
                     </div>
                   </div>
                   
                   <div className="mt-auto pt-5 sm:pt-6 border-t border-[rgba(var(--c-primary-rgb),0.1)] flex justify-center w-full">
-                    <Button onClick={() => goTo("contato")} className="w-full mt-2 sm:mt-4 h-[54px] !rounded-full">
+                    <Button onClick={() => goTo("contato")} className="w-full mt-2 sm:mt-4 min-h-[54px] !rounded-full">
                       {results_page.btnSaberMais}
                     </Button>
                   </div>

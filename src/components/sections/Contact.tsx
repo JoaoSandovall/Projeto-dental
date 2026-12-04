@@ -35,19 +35,19 @@ export function Contact() {
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
             className="max-w-3xl"
           >
-            <span className="text-[var(--c-accent)] text-xs font-medium tracking-[0.3em] uppercase mb-5 sm:mb-8 block">
+            <span className="text-[var(--c-accent)] text-[0.875rem] font-medium mb-4 sm:mb-6 block">
               {contact.eyebrow}
             </span>
             
             <h2 
-              className="text-[clamp(2.6rem,9vw,7.5rem)] md:text-[clamp(3.5rem,7vw,7.5rem)] leading-[0.95] text-white font-light tracking-tighter mb-6 md:mb-8" 
+              className="text-[clamp(2.5rem,1.4rem+3.8vw,5.4rem)] leading-[1.0] text-white font-normal tracking-[-0.028em] mb-6 md:mb-8" 
               style={serif}
             >
               {contact.title1} <br/>
-              <em className="italic text-[var(--c-accent)]">{contact.title2}</em>
+              <em className="italic font-normal text-white/85">{contact.title2}</em>
             </h2>
             
-            <p className="text-white/60 text-base sm:text-[1.1rem] md:text-[1.25rem] font-light leading-[1.75] max-w-lg">
+            <p className="text-white/72 text-base sm:text-[1.08rem] md:text-[1.16rem] font-normal leading-[1.68] max-w-lg">
               {contact.desc}
             </p>
           </m.div>
@@ -73,30 +73,30 @@ export function Contact() {
           className="grid grid-cols-1 md:grid-cols-3 border-y border-white/10"
         >
           <div className="p-6 sm:p-8 md:p-12 border-b md:border-b-0 md:border-r border-white/10 flex flex-col group hover:bg-white/[0.02] transition-colors duration-500">
-            <span className="text-[0.65rem] font-medium tracking-[0.25em] text-[var(--c-accent)] uppercase mb-4 sm:mb-6 md:mb-12">
+            <span className="text-[0.875rem] font-medium text-[var(--c-accent)] mb-4 sm:mb-6 md:mb-10">
               {contact.box1_title}
             </span>
-            <p className="text-white/80 text-[0.95rem] font-light leading-[1.75] mt-auto">
+            <p className="text-white/82 text-[0.98rem] font-normal leading-[1.68] mt-auto">
               {clinica.endereco.edificio} <br />
               {clinica.endereco.bairroCidade}
             </p>
           </div>
 
           <div className="p-6 sm:p-8 md:p-12 border-b md:border-b-0 md:border-r border-white/10 flex flex-col group hover:bg-white/[0.02] transition-colors duration-500">
-            <span className="text-[0.65rem] font-medium tracking-[0.25em] text-[var(--c-accent)] uppercase mb-4 sm:mb-6 md:mb-12">
+            <span className="text-[0.875rem] font-medium text-[var(--c-accent)] mb-4 sm:mb-6 md:mb-10">
               {contact.box2_title}
             </span>
-            <p className="text-white/80 text-[0.95rem] font-light leading-[1.75] mt-auto">
+            <p className="text-white/82 text-[0.98rem] font-normal leading-[1.68] mt-auto">
               {clinica.contato.telefoneLabel} <br />
               {clinica.contato.emailLabel}
             </p>
           </div>
 
           <div className="p-6 sm:p-8 md:p-12 flex flex-col group hover:bg-white/[0.02] transition-colors duration-500">
-            <span className="text-[0.65rem] font-medium tracking-[0.25em] text-[var(--c-accent)] uppercase mb-4 sm:mb-6 md:mb-12">
+            <span className="text-[0.875rem] font-medium text-[var(--c-accent)] mb-4 sm:mb-6 md:mb-10">
               {contact.box3_title}
             </span>
-            <p className="text-white/80 text-[0.95rem] font-light leading-[1.75] mt-auto">
+            <p className="text-white/82 text-[0.98rem] font-normal leading-[1.68] mt-auto">
               {contact.box3_desc1} <br />
               {contact.box3_desc2}
             </p>

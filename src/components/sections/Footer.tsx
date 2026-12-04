@@ -15,12 +15,12 @@ export function Footer() {
                 alt={`Logo ${clinica.nome}`} 
                 className="h-10 md:h-12 w-auto object-contain shrink-0" 
               />
-              <span style={serif} className="font-normal text-[1.2rem] tracking-[0.02em] text-white">
+              <span style={serif} className="font-normal text-[1.25rem] tracking-[-0.015em] text-white">
                 {clinica.nome}
               </span>
             </div>
             
-            <p className="text-white/60 text-[0.9rem] leading-relaxed max-w-[280px] font-light">
+            <p className="text-white/68 text-[0.92rem] leading-[1.65] max-w-[300px] font-normal">
               {footer.sobre}
             </p>
 
@@ -61,12 +61,12 @@ export function Footer() {
 
           {/* COLUNA ESPECIALIDADES (Agora puxa de clinica.endereco.comodidades) */}
           <div>
-            <div className="text-[0.68rem] font-semibold tracking-[0.2em] uppercase text-white mb-6">
+            <div className="text-[0.875rem] font-medium text-white mb-5">
               Especialidades
             </div>
-            <ul className="flex flex-col gap-[0.85rem]">
+            <ul className="flex flex-col gap-3">
               {clinica.endereco.comodidades.map((item) => (
-                <li key={item} className="text-white/60 text-[0.9rem] font-light transition-colors duration-300">
+                <li key={item} className="text-white/68 text-[0.92rem] font-normal transition-colors duration-300">
                   {item}
                 </li>
               ))}
@@ -75,10 +75,10 @@ export function Footer() {
 
           {/* COLUNA CONTATO */}
           <div>
-            <div className="text-[0.68rem] font-semibold tracking-[0.2em] uppercase text-white mb-6">
+            <div className="text-[0.875rem] font-medium text-white mb-5">
               {footer.title_contato}
             </div>
-            <ul className="flex flex-col gap-[0.85rem] text-white/60 text-[0.9rem] font-light">
+            <ul className="flex flex-col gap-3 text-white/68 text-[0.92rem] font-normal">
               <li>{clinica.endereco.edificio}</li>
               <li>{clinica.endereco.bairroCidade}</li>
               <li className="cursor-pointer transition-colors duration-300 hover:text-[var(--c-accent)]">
@@ -92,7 +92,7 @@ export function Footer() {
         </div>
 
         {/* BOTTOM */}
-        <div className="border-t border-white/10 pt-8 flex justify-between items-center flex-wrap gap-2 text-white/40 text-[0.75rem] font-light">
+        <div className="border-t border-white/10 pt-8 flex justify-between items-center flex-wrap gap-2 text-white/50 text-[0.8rem] font-normal">
           <p>{footer.direitos}</p>
           <p>{footer.registro}</p>
         </div>

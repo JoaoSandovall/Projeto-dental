@@ -63,11 +63,11 @@ function Scanner({ beforeImg, afterImg, labelBefore, labelAfter }: { beforeImg: 
         aria-label="Scanner de Antes e Depois"
       />
       
-      <div className="absolute top-3.5 left-3.5 sm:top-6 sm:left-6 px-2.5 sm:px-4 py-1 sm:py-1.5 bg-black/55 backdrop-blur-md rounded-full border border-white/10 z-10 pointer-events-none flex items-center">
-        <span className="text-white text-[0.54rem] sm:text-[0.65rem] font-medium tracking-[0.12em] sm:tracking-[0.24em] uppercase whitespace-nowrap leading-none">{labelBefore}</span>
+      <div className="absolute top-3.5 left-3.5 sm:top-6 sm:left-6 px-3 sm:px-3.5 py-1.5 bg-black/60 backdrop-blur-md rounded-full border border-white/15 z-10 pointer-events-none flex items-center">
+        <span className="text-white text-[0.72rem] sm:text-[0.78rem] font-medium whitespace-nowrap leading-none">{labelBefore}</span>
       </div>
-      <div className="absolute top-3.5 right-3.5 sm:top-6 sm:right-6 px-2.5 sm:px-4 py-1 sm:py-1.5 bg-[var(--c-accent)]/90 backdrop-blur-md rounded-full border border-black/10 z-10 pointer-events-none flex items-center">
-        <span className="text-black text-[0.54rem] sm:text-[0.65rem] font-medium tracking-[0.12em] sm:tracking-[0.24em] uppercase whitespace-nowrap leading-none">{labelAfter}</span>
+      <div className="absolute top-3.5 right-3.5 sm:top-6 sm:right-6 px-3 sm:px-3.5 py-1.5 bg-[var(--c-accent)]/95 backdrop-blur-md rounded-full border border-black/10 z-10 pointer-events-none flex items-center">
+        <span className="text-[#1C1B1A] text-[0.72rem] sm:text-[0.78rem] font-medium whitespace-nowrap leading-none">{labelAfter}</span>
       </div>
     </div>
   );
@@ -95,30 +95,30 @@ export function ResultsCTA() {
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-5 flex flex-col items-start"
           >
-            <span className="text-[var(--c-accent)] text-xs font-medium tracking-[0.3em] uppercase mb-6 block">
+            <span className="text-[var(--c-accent)] text-[0.875rem] font-medium mb-4 block">
               {results_cta.eyebrow}
             </span>
             
             <h2
-              className="text-[clamp(2.8rem,5vw,4.5rem)] leading-[0.95] text-white font-light tracking-tighter mb-8"
+              className="text-[clamp(2.25rem,1.35rem+2.8vw,4.1rem)] leading-[1.02] text-white font-normal tracking-[-0.028em] mb-7"
               style={serif}
             >
               {results_cta.title1} <br/>
-              <em className="italic text-[var(--c-accent)]">{results_cta.title2}</em>
+              <em className="italic font-normal text-white/85">{results_cta.title2}</em>
             </h2>
             
-            <p className="text-white/60 text-base font-light leading-[1.75] mb-10 max-w-md">
-              {results_cta.p1} <strong className="text-white font-medium">{results_cta.p_bold1}</strong> {results_cta.p2} <strong className="text-white font-medium">{results_cta.p_bold2}</strong> {results_cta.p3}
+            <p className="text-white/72 text-[1rem] font-normal leading-[1.68] mb-9 max-w-md">
+              {results_cta.p1} <strong className="text-white font-semibold">{results_cta.p_bold1}</strong> {results_cta.p2} <strong className="text-white font-semibold">{results_cta.p_bold2}</strong> {results_cta.p3}
             </p>
 
-            <div className="w-full p-6 md:p-8 bg-[#0F0F0F] border border-white/5 rounded-2xl mb-12 max-w-md">
-              <span className="text-white/30 text-[0.65rem] font-medium tracking-[0.25em] uppercase block mb-3">
+            <div className="w-full p-6 md:p-7 bg-[#0F0F0F] border border-white/8 rounded-2xl mb-10 max-w-md">
+              <span className="text-white/45 text-[0.8rem] font-medium block mb-2">
                 Caso em Destaque
               </span>
-              <h3 className="text-[var(--c-accent)] text-xl font-light tracking-tight mb-2" style={serif}>
+              <h3 className="text-white text-[1.35rem] font-normal tracking-[-0.015em] mb-2" style={serif}>
                 {highlightCase.category}
               </h3>
-              <p className="text-white/70 text-sm font-light leading-[1.75]">
+              <p className="text-white/72 text-[0.92rem] font-normal leading-[1.68]">
                 {highlightCase.procedure}
               </p>
             </div>

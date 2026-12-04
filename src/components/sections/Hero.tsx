@@ -1,160 +1,438 @@
-import type { PointerEvent as ReactPointerEvent } from "react";
-import { m, useMotionValue, useSpring, useTransform, Variants } from "framer-motion";
+import { memo, useEffect, useLayoutEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { serif, globalData } from "../../data/content";
 import { useCountUp } from "../../hooks/useCountUp";
 import { srcSetFor } from "../../lib/img";
 import { Button } from "../ui/Button";
 
-function StatCounter({ target, suffix, label, thousands, delay }: any) {
-  const { value, ref } = useCountUp(target);
+gsap.registerPlugin(ScrollTrigger);
+
+interface StatRowProps {
+  target: number;
+  suffix: string;
+  label: string;
+  thousands: boolean;
+}
+
+const StatLedgerRow = memo(function StatLedgerRow({
+  target,
+  suffix,
+  label,
+  thousands,
+}: StatRowProps) {
+  const { value, ref } = useCountUp(target, 2100, 120);
   const display = thousands ? value.toLocaleString("pt-BR") : value;
 
   return (
-    <m.div
+    <div
       ref={ref}
-      initial={{ opacity: 0, y: 15 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-      className="flex flex-col border-l border-[rgba(var(--c-primary-rgb),0.15)] pl-3 sm:pl-5 md:pl-6"
+      className="flex flex-col lg:flex-row lg:items-baseline lg:justify-between gap-1 lg:gap-4 lg:py-3.5 lg:border-t lg:border-[rgba(var(--c-primary-rgb),0.1)]"
     >
-      <div className="font-sans font-light text-2xl sm:text-3xl md:text-4xl text-[var(--c-text-main)] tracking-tight mb-0.5 sm:mb-1">
-        {display}<span className="text-[var(--c-accent)]">{suffix}</span>
+      <div
+        style={serif}
+        className="text-[1.7rem] sm:text-[1.9rem] lg:text-[2rem] leading-none font-normal text-[var(--c-text-main)] tracking-[-0.02em] tabular-nums"
+      >
+        {display}
+        <span className="text-[var(--c-accent)]">{suffix}</span>
       </div>
-      <div className="text-[0.58rem] sm:text-[0.65rem] tracking-[0.12em] sm:tracking-[0.25em] uppercase text-[var(--c-text-muted)] font-medium leading-snug">
+      <div className="text-[0.78rem] sm:text-[0.82rem] text-[var(--c-text-muted)] font-normal leading-snug lg:text-right first-letter:uppercase">
         {label}
       </div>
-    </m.div>
+    </div>
   );
+});
+
+interface ClinicalDiptychProps {
+  beforeImg: string;
+  afterImg: string;
+  category: string;
+  duration: string;
+  labelBefore: string;
+  labelAfter: string;
 }
 
-// Constantes fora do componente: não são recriadas a cada render
-const springConfig = { damping: 45, stiffness: 50, mass: 0.5 };
+// Isolado em componente próprio (memo): interagir com Antes/Depois não re-renderiza o restante do Hero.
+const ClinicalDiptych = memo(function ClinicalDiptych({
+  beforeImg,
+  afterImg,
+  category,
+  duration,
+  labelBefore,
+  labelAfter,
+}: ClinicalDiptychProps) {
+  const beforeLayerRef = useRef<HTMLImageElement>(null);
+  const wipeLineRef = useRef<HTMLDivElement>(null);
+  const isFirstRender = useRef(true);
+  const lockedRef = useRef(false);
 
-const maskVariant: Variants = {
-  hidden: { y: "125%" },
-  visible: { 
-    y: "0%", 
-    transition: { 
-      duration: 1.1, 
-      ease: [0.22, 1, 0.36, 1] as any 
-    } 
-  }
-};
+  const [showingBefore, setShowingBefore] = useState(false);
 
-export function Hero({ goTo }: { goTo: (id: string) => void }) {
-  const { hero, clinica } = globalData;
+  useEffect(() => {
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      return;
+    }
 
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-  
-  const springX = useSpring(mouseX, springConfig);
-  const springY = useSpring(mouseY, springConfig);
-  
-  const imgX = useTransform(springX, [-0.5, 0.5], [-12, 12]);
-  const imgY = useTransform(springY, [-0.5, 0.5], [-12, 12]);
+    const layer = beforeLayerRef.current;
+    const line = wipeLineRef.current;
+    if (!layer) return;
 
-  // Só calcula parallax para mouse (ignora toques em celular para poupar CPU/GPU)
-  const handlePointerMove = (e: ReactPointerEvent<HTMLElement>) => {
-    if (e.pointerType !== "mouse") return;
-    mouseX.set(e.clientX / (window.innerWidth || 1) - 0.5);
-    mouseY.set(e.clientY / (window.innerHeight || 1) - 0.5);
-  };
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const tweenDuration = reduceMotion ? 0 : 0.68;
+
+    gsap.to(layer, {
+      clipPath: showingBefore ? "inset(0 0% 0 0)" : "inset(0 100% 0 0)",
+      duration: tweenDuration,
+      ease: "power3.inOut",
+      overwrite: "auto",
+    });
+
+    if (line && !reduceMotion) {
+      gsap.fromTo(
+        line,
+        { xPercent: showingBefore ? -100 : 0, opacity: 0.9 },
+        {
+          xPercent: showingBefore ? 0 : -100,
+          opacity: 0,
+          duration: tweenDuration,
+          ease: "power3.inOut",
+          overwrite: "auto",
+        }
+      );
+    }
+  }, [showingBefore]);
 
   return (
-    <section 
-      id="inicio" 
-      onPointerMove={handlePointerMove}
-      className="relative min-h-[100svh] bg-[var(--c-bg)] pt-28 sm:pt-32 md:pt-36 pb-16 sm:pb-24 md:pb-32 flex flex-col justify-between overflow-hidden"
+    <div data-hero-fade className="flex flex-col gap-3">
+      <button
+        type="button"
+        onClick={() => {
+          lockedRef.current = true;
+          setShowingBefore((prev) => !prev);
+        }}
+        onPointerEnter={(e) => {
+          if (e.pointerType === "mouse" && !lockedRef.current) {
+            setShowingBefore(true);
+          }
+        }}
+        onPointerLeave={(e) => {
+          if (e.pointerType === "mouse" && !lockedRef.current) {
+            setShowingBefore(false);
+          }
+        }}
+        aria-label={
+          showingBefore
+            ? `Exibindo ${labelBefore}. Clique para ver ${labelAfter}`
+            : `Exibindo ${labelAfter}. Clique para comparar com ${labelBefore}`
+        }
+        className="group relative block w-full text-left rounded-[2px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--c-primary)]"
+      >
+        <div className="relative w-full aspect-[16/10] overflow-hidden bg-[var(--c-dark-base)] rounded-[2px] border border-[rgba(var(--c-primary-rgb),0.12)]">
+          <img
+            src={afterImg}
+            alt={`${labelAfter} — ${category}`}
+            width={656}
+            height={396}
+            fetchPriority="low"
+            decoding="async"
+            draggable={false}
+            className="absolute inset-0 w-full h-full object-cover pointer-events-none"
+          />
+          <img
+            ref={beforeLayerRef}
+            src={beforeImg}
+            alt={`${labelBefore} — ${category}`}
+            width={653}
+            height={410}
+            loading="lazy"
+            fetchPriority="low"
+            decoding="async"
+            draggable={false}
+            style={{ clipPath: "inset(0 100% 0 0)" }}
+            className="absolute inset-0 w-full h-full object-cover pointer-events-none grayscale-[35%] contrast-105"
+          />
+          <div
+            ref={wipeLineRef}
+            aria-hidden="true"
+            style={{ opacity: 0 }}
+            className="absolute inset-0 border-r-[1.5px] border-[var(--c-accent)] pointer-events-none z-10"
+          />
+        </div>
+      </button>
+
+      <div className="flex items-center justify-between gap-2 text-[0.82rem]">
+        <div className="flex items-center gap-4">
+          <button
+            type="button"
+            aria-pressed={!showingBefore}
+            onClick={() => {
+              lockedRef.current = false;
+              setShowingBefore(false);
+            }}
+            className={`min-h-[44px] lg:min-h-[32px] inline-flex items-center border-b transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--c-primary)] ${
+              !showingBefore
+                ? "border-[var(--c-accent)] text-[var(--c-text-main)] font-medium"
+                : "border-transparent text-[var(--c-text-muted)] font-normal hover:text-[var(--c-text-main)]"
+            }`}
+          >
+            {labelAfter}
+          </button>
+          <button
+            type="button"
+            aria-pressed={showingBefore}
+            onClick={() => {
+              lockedRef.current = true;
+              setShowingBefore(true);
+            }}
+            className={`min-h-[44px] lg:min-h-[32px] inline-flex items-center border-b transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--c-primary)] ${
+              showingBefore
+                ? "border-[var(--c-accent)] text-[var(--c-text-main)] font-medium"
+                : "border-transparent text-[var(--c-text-muted)] font-normal hover:text-[var(--c-text-main)]"
+            }`}
+          >
+            {labelBefore}
+          </button>
+        </div>
+
+        <span className="text-[0.78rem] text-[var(--c-text-muted)] font-normal hidden sm:inline">
+          {duration}
+        </span>
+      </div>
+    </div>
+  );
+});
+
+export function Hero({ goTo }: { goTo: (id: string) => void }) {
+  const { hero, clinica, results_cta, results_page } = globalData;
+  const featuredCase = results_page.cases[0];
+  const sectionRef = useRef<HTMLElement>(null);
+
+  // Orquestração GSAP + ScrollTrigger com respeito total a prefers-reduced-motion.
+  // Sem will-change permanente (GSAP promove e limpa a camada só durante a animação).
+  useLayoutEffect(() => {
+    const root = sectionRef.current;
+    if (!root) return;
+
+    let active = true;
+    const mm = gsap.matchMedia();
+
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      const tl = gsap.timeline({
+        defaults: { ease: "power4.out" },
+      });
+
+      // 1. Abertura de portal no Monólito Central (sem opacity: 0 para preservar LCP imediato)
+      tl.from(
+        "[data-hero-monolith]",
+        {
+          clipPath: "inset(7% 11% 7% 11%)",
+          duration: 1.1,
+          clearProps: "clipPath",
+        },
+        0
+      )
+        .from(
+          "[data-hero-monolith-img]",
+          {
+            scale: 1.09,
+            duration: 1.25,
+            ease: "power3.out",
+          },
+          0
+        )
+        // 2. Duas linhas centralizadas subindo suavemente das máscaras
+        .from(
+          "[data-hero-line]",
+          {
+            yPercent: 112,
+            duration: 0.95,
+            stagger: 0.1,
+            clearProps: "transform",
+          },
+          0.08
+        )
+        // 3. Assentamento das alas laterais
+        .from(
+          "[data-hero-fade]",
+          {
+            opacity: 0,
+            y: 14,
+            duration: 0.8,
+            stagger: 0.07,
+            ease: "power3.out",
+            clearProps: "opacity,transform",
+          },
+          0.28
+        );
+    }, root);
+
+    // Expansão cinematográfica no scroll apenas em desktop
+    mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
+      const scrollTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: root,
+          start: "top top",
+          end: "bottom top",
+          scrub: 0.55,
+          fastScrollEnd: true,
+          invalidateOnRefresh: true,
+        },
+      });
+
+      scrollTl
+        .to("[data-hero-monolith-stage]", { scale: 1.07, y: -20, ease: "none" }, 0)
+        .to("[data-hero-monolith-img]", { yPercent: 7, ease: "none" }, 0)
+        .to("[data-hero-wing-left]", { x: -24, opacity: 0.5, ease: "none" }, 0)
+        .to("[data-hero-wing-right]", { x: 24, opacity: 0.5, ease: "none" }, 0)
+        .to("[data-hero-headline]", { y: -16, ease: "none" }, 0);
+    }, root);
+
+    if (document.fonts && document.fonts.status !== "loaded") {
+      document.fonts.ready.then(() => {
+        if (active) ScrollTrigger.refresh();
+      });
+    }
+
+    return () => {
+      active = false;
+      mm.revert();
+    };
+  }, []);
+
+  return (
+    <section
+      ref={sectionRef}
+      id="inicio"
+      className="relative bg-[var(--c-bg)] pt-[92px] sm:pt-[104px] lg:pt-[116px] xl:pt-[124px] pb-16 sm:pb-20 lg:pb-24 overflow-hidden"
     >
-      <div className="max-w-[1440px] w-full mx-auto px-6 md:px-10 lg:px-20 flex flex-col z-10 h-full">
-        
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-end mb-8 sm:mb-10 md:mb-14">
-          <div className="lg:col-span-7 xl:col-span-8 flex flex-col gap-1 sm:gap-2">
-            <h1 
-              style={serif} 
-              className="text-[clamp(2.45rem,8.5vw,7.5rem)] md:text-[clamp(3rem,6.5vw,7.5rem)] leading-[0.95] font-light text-[var(--c-text-main)] tracking-tighter"
+      <div className="max-w-[1440px] w-full mx-auto px-6 md:px-10 lg:px-14 xl:px-20 flex flex-col">
+        {/* ======================================================
+            FAIXA SUPERIOR — TÍTULO CENTRALIZADO E LIMPO SOBRE O EIXO
+            ====================================================== */}
+        <div
+          data-hero-headline
+          className="text-center mx-auto max-w-4xl mb-8 sm:mb-10 lg:mb-10 xl:mb-12"
+        >
+          <h1
+            style={serif}
+            className="text-[clamp(2.25rem,1.35rem+3.8vw,4.6rem)] leading-[1.05] font-normal text-[var(--c-text-main)] tracking-[-0.028em]"
+          >
+            <span className="block overflow-hidden pb-3 -mb-2.5">
+              <span data-hero-line className="block">
+                {hero.title1} {hero.title2}
+              </span>
+            </span>
+            <span className="block overflow-hidden pb-4 -mb-3">
+              <span
+                data-hero-line
+                className="block italic font-normal text-[var(--c-text-muted)]"
+              >
+                {hero.title3}
+              </span>
+            </span>
+          </h1>
+        </div>
+
+        {/* ======================================================
+            PALCO TRIPARTITE — ALA ESQUERDA | MONÓLITO 3:4 | ALA DIREITA
+            ====================================================== */}
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_clamp(310px,30vw,430px)_minmax(0,1fr)] gap-9 sm:gap-10 lg:gap-8 xl:gap-12 items-stretch">
+          {/* ALA ESQUERDA — Narrativa + CTA + Direção Clínica */}
+          <div
+            data-hero-wing-left
+            className="order-2 lg:order-1 flex flex-col justify-between gap-8 lg:py-3"
+          >
+            <div data-hero-fade className="flex flex-col gap-7 lg:gap-8">
+              <p className="text-[var(--c-text-muted)] text-[0.98rem] xl:text-[1.02rem] font-normal leading-[1.68] max-w-[38ch]">
+                {hero.desc1}{" "}
+                <strong className="font-semibold text-[var(--c-text-main)]">
+                  {hero.descBold}
+                </strong>
+                {hero.desc2}
+              </p>
+
+              <div className="flex items-center w-full sm:w-auto">
+                <Button
+                  onClick={() => goTo("contato")}
+                  className="w-full sm:w-auto lg:!px-7 xl:!px-8"
+                >
+                  {hero.btnPrimary}
+                </Button>
+              </div>
+            </div>
+
+            <div
+              data-hero-fade
+              className="pt-5 border-t border-[rgba(var(--c-primary-rgb),0.1)] flex items-baseline justify-between lg:flex-col lg:items-start gap-1"
             >
-              <div className="overflow-hidden pb-4 md:pb-6 -mb-2.5 md:-mb-4" style={{ willChange: "transform" }}>
-                <m.span variants={maskVariant} initial="hidden" animate="visible" className="block origin-top-left">
-                  {hero.title1}
-                </m.span>
-              </div>
-              
-              <div className="overflow-hidden pb-4 md:pb-6 -mb-2.5 md:-mb-4" style={{ willChange: "transform" }}>
-                <m.span variants={maskVariant} initial="hidden" animate="visible" transition={{ delay: 0.1 }} className="text-[var(--c-accent)] italic block origin-top-left">
-                  {hero.title2}
-                </m.span>
-              </div>
-              
-              <div className="overflow-hidden pb-4 md:pb-6 -mb-2 md:-mb-3" style={{ willChange: "transform" }}>
-                <m.span variants={maskVariant} initial="hidden" animate="visible" transition={{ delay: 0.2 }} className="block origin-top-left">
-                  {hero.title3}
-                </m.span>
-              </div>
-            </h1>
+              <span className="text-[0.85rem] font-medium text-[var(--c-text-main)]">
+                {hero.badgeTitle}
+              </span>
+              <span className="text-[0.82rem] font-normal text-[var(--c-text-muted)]">
+                {hero.badgeDesc}
+              </span>
+            </div>
           </div>
 
-          <m.div 
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-5 xl:col-span-4 flex flex-col justify-end h-full pb-1 sm:pb-2"
+          {/* EIXO CENTRAL — MONÓLITO ARQUITETÔNICO 3:4 (hero.webp / hero-sm.webp) */}
+          <div
+            data-hero-monolith-stage
+            className="order-1 lg:order-2 w-full max-w-[420px] lg:max-w-none mx-auto relative"
           >
-            <p className="text-[var(--c-text-muted)] text-[0.95rem] md:text-lg font-light leading-[1.75] max-w-md mb-6 md:mb-8">
-              {hero.desc1} <strong className="font-medium text-[var(--c-text-main)]">{hero.descBold}</strong>{hero.desc2}
-            </p>
-            
-            <div className="flex items-center w-full sm:w-auto">
-              <Button onClick={() => goTo("contato")} className="w-full sm:w-auto">
-                {hero.btnPrimary}
-              </Button>
+            <div
+              data-hero-monolith
+              className="relative w-full aspect-[3/4] overflow-hidden bg-[var(--c-light-surface)] rounded-[2px]"
+            >
+              <img
+                data-hero-monolith-img
+                src={hero.imgUrl}
+                srcSet={srcSetFor(hero.imgUrl)}
+                sizes="(min-width: 1024px) 31vw, (min-width: 640px) 420px, 92vw"
+                width={900}
+                height={1200}
+                alt={clinica.nome}
+                fetchPriority="high"
+                decoding="async"
+                className="w-full h-full object-cover object-center"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 border border-black/8 pointer-events-none"
+              />
             </div>
-          </m.div>
-        </div>
+          </div>
 
-        <div className="relative w-full h-[38svh] sm:h-[46svh] md:h-[55vh] rounded-[1.5rem] md:rounded-[2rem] overflow-hidden bg-[var(--c-dark-deep)] shadow-[0_30px_80px_rgba(0,0,0,0.08)] mb-10 md:mb-16">
-          <m.img 
-            style={{ x: imgX, y: imgY, scale: 1.05 }}
-            src={hero.imgUrl}
-            srcSet={srcSetFor(hero.imgUrl)}
-            sizes="(min-width: 640px) 90vw, 100vw"
-            width={900}
-            height={1200}
-            alt={clinica.nome} 
-            fetchPriority="high"
-            decoding="async"
-            className="absolute inset-0 w-full h-full object-cover grayscale-[10%] hover:grayscale-0 transition-[filter] duration-1000 will-change-transform"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 md:from-black/50 md:via-transparent to-transparent pointer-events-none" />
-          
-          <m.div 
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.6 }}
-            className="absolute bottom-5 sm:bottom-6 md:bottom-8 left-5 sm:left-6 md:left-8 right-5 sm:right-6 md:right-8 flex flex-col md:flex-row md:items-center justify-between text-white pointer-events-none gap-1.5 sm:gap-2"
+          {/* ALA DIREITA — Díptico Clínico (antes/depois) + Índice de Especificações */}
+          <div
+            data-hero-wing-right
+            className="order-3 flex flex-col justify-between gap-8 lg:py-3"
           >
-            <span className="text-[0.62rem] sm:text-[0.65rem] md:text-xs uppercase tracking-[0.25em] sm:tracking-[0.3em] font-medium text-white/85">
-              {clinica.subtitulo}
-            </span>
-            <span className="text-[0.62rem] sm:text-[0.65rem] md:text-xs tracking-[0.18em] sm:tracking-[0.2em] font-mono text-[var(--c-accent)]">
-              {hero.badgeTitle} — {hero.badgeDesc}
-            </span>
-          </m.div>
-        </div>
-
-        <div className="mt-auto grid grid-cols-3 gap-3 sm:gap-8 pt-6 md:pt-8 border-t border-[rgba(var(--c-primary-rgb),0.1)]">
-          {hero.stats.map((stat: any, index: number) => (
-            <StatCounter 
-              key={index}
-              target={stat.target}
-              suffix={stat.suffix}
-              label={stat.label}
-              thousands={stat.thousands}
-              delay={0.7 + index * 0.15}
+            <ClinicalDiptych
+              beforeImg={featuredCase.beforeImg}
+              afterImg={featuredCase.afterImg}
+              category={featuredCase.category}
+              duration={featuredCase.duration}
+              labelBefore={results_cta.labelBefore}
+              labelAfter={results_cta.labelAfter}
             />
-          ))}
-        </div>
 
+            <div
+              data-hero-fade
+              className="grid grid-cols-3 lg:grid-cols-1 gap-4 lg:gap-0 pt-5 lg:pt-0 border-t lg:border-t-0 lg:border-b border-[rgba(var(--c-primary-rgb),0.1)]"
+            >
+              {hero.stats.map((stat, index) => (
+                <StatLedgerRow
+                  key={index}
+                  target={stat.target}
+                  suffix={stat.suffix}
+                  label={stat.label}
+                  thousands={stat.thousands}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );

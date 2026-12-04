@@ -11,7 +11,7 @@ export function FAQ() {
         <div className="reveal text-center mb-10 sm:mb-14 md:mb-[4.5rem]">
           <h2
             style={serif}
-            className="font-light text-[clamp(2.4rem,4.5vw,3.8rem)] leading-[1.02] tracking-tighter text-[var(--c-text-main)]"
+            className="font-normal text-[clamp(2.1rem,1.3rem+2.5vw,3.4rem)] leading-[1.06] tracking-[-0.025em] text-[var(--c-text-main)]"
           >
             {globalData.faq.title}
           </h2>
@@ -25,7 +25,7 @@ export function FAQ() {
                 onClick={() => setActiveFaq(activeFaq === i ? null : i)}
                 className="w-full flex items-center justify-between py-5 sm:py-6 md:py-7 bg-transparent border-0 cursor-pointer text-left"
               >
-                <span style={{ fontSize: "1.02rem", fontWeight: activeFaq === i ? 500 : 400, color: activeFaq === i ? "var(--c-accent)" : "var(--c-text-main)", paddingRight: "1.25rem", transition: "color 0.3s ease" }}>
+                <span style={{ fontSize: "1.05rem", fontWeight: 500, color: activeFaq === i ? "var(--c-accent-hover)" : "var(--c-text-main)", paddingRight: "1.25rem", transition: "color 0.3s ease" }}>
                   {faq.q}
                 </span>
                 <span aria-hidden="true" style={{ display: "flex", alignItems: "center", justifyContent: "center", color: "var(--c-accent)", opacity: activeFaq === i ? 1 : 0.5, flexShrink: 0, width: 28, height: 28, transition: "transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease", transform: activeFaq === i ? "rotate(135deg)" : "rotate(0deg)" }}>
@@ -34,7 +34,7 @@ export function FAQ() {
               </button>
               <div style={{ display: "grid", gridTemplateRows: activeFaq === i ? "1fr" : "0fr", transition: "grid-template-rows 0.5s cubic-bezier(0.22, 1, 0.36, 1)" }}>
                 <div style={{ overflow: "hidden" }}>
-                  <p className="max-w-xl" style={{ paddingBottom: "1.5rem", color: "var(--c-text-muted)", fontSize: ".95rem", lineHeight: 1.8, fontWeight: 300, opacity: activeFaq === i ? 1 : 0, transform: activeFaq === i ? "translateY(0)" : "translateY(-10px)", transition: "opacity 0.4s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1)" }}>
+                  <p className="max-w-xl" style={{ paddingBottom: "1.5rem", color: "var(--c-text-muted)", fontSize: "0.96rem", lineHeight: 1.7, fontWeight: 400, opacity: activeFaq === i ? 1 : 0, transform: activeFaq === i ? "translateY(0)" : "translateY(-10px)", transition: "opacity 0.4s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1)" }}>
                     {faq.a}
                   </p>
                 </div>

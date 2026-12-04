@@ -1,7 +1,10 @@
 import { CSSProperties } from "react";
 import { Smile, Sparkles, Shield, Users, CheckCircle, Heart } from "lucide-react";
 
-export const serif: CSSProperties = { fontFamily: "'Cormorant Garamond', Georgia, serif" };
+export const serif: CSSProperties = {
+  fontFamily: "'Newsreader', Georgia, serif",
+  fontOpticalSizing: "auto",
+};
 
 export const globalData = {
   // ---------------------------------------------------
@@ -156,6 +159,91 @@ export const globalData = {
       { img: "/imagens/materiais1.webp", alt: "Instrumental Estéril" },
       { img: "/imagens/profissionaisatuando.webp", alt: "Corpo Clínico" },
       { img: "/imagens/materiais2.webp", alt: "Materiais de Carga" }
+    ]
+  },
+
+  // ---------------------------------------------------
+  // SEÇÃO 6B: DEPOIMENTOS / AVALIAÇÕES DO GOOGLE
+  // (Troque os textos, nomes, datas e links pelos reais do Google do cliente)
+  // ---------------------------------------------------
+  reviews: {
+    title: "Quem já passou pela Vivere.",
+    summaryScore: "5,0",
+    summaryLabel: "Avaliações no Google",
+    allReviewsLabel: "Ver todas no Google",
+    allReviewsUrl: "#",
+    itemLinkLabel: "Ver no Google",
+    list: [
+      {
+        author: "Mariana Nogueira",
+        date: "há 1 semana",
+        rating: 5,
+        text: "Fiz minhas lentes em resina com o Dr. Felipe e o que mais me chamou atenção foi o cuidado com a naturalidade. Ninguém diz que fiz procedimento, apenas comentam que meu sorriso está mais iluminado. Atendimento calmo, sem pressa e tudo explicado antes.",
+        url: "#"
+      },
+      {
+        author: "Rafael Mendonça",
+        date: "há 2 semanas",
+        rating: 5,
+        text: "Cheguei com bastante desgaste nos dentes por causa de bruxismo e receio de ficar com aspecto artificial. O planejamento fotográfico passou muita segurança desde a primeira consulta. Resultado impecável tanto na estética quanto na mordida.",
+        url: "#"
+      },
+      {
+        author: "Camila Vasconcelos",
+        date: "há 3 semanas",
+        rating: 5,
+        text: "Clínica muito bem organizada no Sudoeste, pontualidade rara hoje em dia. Fiz clareamento supervisionado e acabamento em resina nas bordas incisais. Zero sensibilidade e acompanhamento atento depois do procedimento.",
+        url: "#"
+      },
+      {
+        author: "Henrique Tavares",
+        date: "há 1 mês",
+        rating: 5,
+        text: "Trabalho técnico fora da curva. Já tinha feito restaurações em outro lugar que mancharam rápido, mas aqui a diferença no polimento e na adaptação é nítida. Recomendo para quem busca critério clínico de verdade.",
+        url: "#"
+      },
+      {
+        author: "Beatriz Alencar",
+        date: "há 1 mês",
+        rating: 5,
+        text: "Ambiente silencioso, confortável e uma equipe extremamente atenciosa. Todo o processo das facetas foi conduzido com muito capricho nos detalhes de cor e formato para combinar com o meu rosto.",
+        url: "#"
+      },
+      {
+        author: "Lucas Peixoto",
+        date: "há 2 meses",
+        rating: 5,
+        text: "Excelente experiência da avaliação inicial ao retorno de manutenção. Senti clareza no diagnóstico, transparência nas etapas e um nível de acabamento realmente diferenciado.",
+        url: "#"
+      },
+      {
+        author: "Fernanda Cavalcanti",
+        date: "há 2 meses",
+        rating: 5,
+        text: "Sempre tive receio de dentista, mas desde a recepção até a cadeira me senti acolhida. Fiz a troca de resinas antigas e o resultado ficou super discreto e harmônico. Voltarei sempre para as revisões.",
+        url: "#"
+      },
+      {
+        author: "Gustavo Barreto",
+        date: "há 3 meses",
+        rating: 5,
+        text: "Precisava de uma reabilitação funcional após fraturas antigas e fiquei impressionado com o nível de planejamento. Nada feito no improviso — cada ajuste da oclusão foi testado com calma.",
+        url: "#"
+      },
+      {
+        author: "Patrícia Lemos",
+        date: "há 4 meses",
+        rating: 5,
+        text: "Fui por indicação de uma amiga e superou todas as expectativas. O Dr. Felipe escuta o que a gente quer, mostra o que realmente faz sentido e não empurra procedimentos desnecessários.",
+        url: "#"
+      },
+      {
+        author: "Eduardo Queiroz",
+        date: "há 5 meses",
+        rating: 5,
+        text: "Atendimento de alto padrão do início ao fim. Fiz clareamento e fechamento de diastema em resina composta sem desgaste algum. Ficou tão natural que até eu esqueço onde foi mexido.",
+        url: "#"
+      }
     ]
   },
 

@@ -18,16 +18,16 @@ function ScrollLinkedItem({ item, index }: { item: any; index: number }) {
       style={{ opacity, y }}
       className="flex flex-col border-t border-[rgba(var(--c-primary-rgb),0.1)] py-10 sm:py-14 md:py-20 last:pb-0 group will-change-transform"
     >
-      <span className="text-[var(--c-accent)] text-xs sm:text-sm md:text-base font-medium tracking-[0.25em] mb-4 md:mb-6 block tabular-nums">
+      <span style={serif} className="text-[var(--c-text-muted)] italic text-[1.15rem] md:text-[1.25rem] font-normal mb-3 md:mb-5 block tabular-nums">
         0{index + 1}
       </span>
       <h3 
-        className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl text-[var(--c-text-main)] font-light tracking-tight leading-[1.08] mb-4 md:mb-6 transition-colors duration-500 group-hover:text-[var(--c-accent)]" 
+        className="text-[1.65rem] sm:text-[2rem] md:text-[2.35rem] lg:text-[2.65rem] text-[var(--c-text-main)] font-normal tracking-[-0.02em] leading-[1.1] mb-4 md:mb-5 transition-colors duration-500 group-hover:text-[var(--c-accent-hover)]" 
         style={serif}
       >
         {item.title}
       </h3>
-      <p className="text-[var(--c-text-muted)] text-[0.95rem] sm:text-base md:text-lg font-light leading-[1.75] max-w-xl">
+      <p className="text-[var(--c-text-muted)] text-[0.98rem] sm:text-[1.02rem] md:text-[1.06rem] font-normal leading-[1.68] max-w-xl">
         {item.content}
       </p>
     </m.div>
@@ -49,7 +49,7 @@ export function Methodology() {
         {/* Lado Fixo */}
         <div className="w-full lg:w-5/12 lg:sticky lg:top-32 flex flex-col justify-center">
           <h2 
-            className="text-[clamp(2.5rem,8vw,5.5rem)] md:text-[clamp(3.2rem,5vw,5.5rem)] leading-[0.95] text-[var(--c-text-main)] font-light tracking-tighter" 
+            className="text-[clamp(2.35rem,1.4rem+3.2vw,4.6rem)] leading-[1.02] text-[var(--c-text-main)] font-normal tracking-[-0.028em]" 
             style={serif}
           >
             {title1} <br />
@@ -57,12 +57,12 @@ export function Methodology() {
             {title3 ? (
               <>
                 <br />
-                <em className="italic text-[var(--c-accent)]">{title3}</em>
+                <em className="italic font-normal">{title3}</em>
               </>
             ) : null}
           </h2>
           
-          <p className="mt-6 md:mt-10 text-[var(--c-text-muted)] text-[0.98rem] sm:text-lg md:text-xl font-light leading-[1.75] max-w-md">
+          <p className="mt-6 md:mt-9 text-[var(--c-text-muted)] text-[1rem] sm:text-[1.05rem] md:text-[1.1rem] font-normal leading-[1.68] max-w-md">
             {desc}
           </p>
 

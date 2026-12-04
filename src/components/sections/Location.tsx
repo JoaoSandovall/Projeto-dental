@@ -37,37 +37,37 @@ export function Location() {
         <div className="lg:col-span-5 flex flex-col justify-between">
           <div>
             <h2 
-              className="text-[clamp(2.5rem,8vw,5.5rem)] md:text-[clamp(3rem,5.5vw,5.5rem)] leading-[0.95] font-light text-[var(--c-text-main)] tracking-tighter mb-10 md:mb-14"
+              className="text-[clamp(2.35rem,1.4rem+3.2vw,4.5rem)] leading-[1.02] font-normal text-[var(--c-text-main)] tracking-[-0.028em] mb-10 md:mb-14"
               style={serif}
             >
               {location.title1} <br />
-              <em className="italic text-[var(--c-accent)]">{location.title2}</em>
+              <em className="italic font-normal text-[var(--c-text-main)]">{location.title2}</em>
             </h2>
 
             <div className="flex flex-col">
               <div className="py-5 sm:py-6 border-t border-[rgba(var(--c-primary-rgb),0.1)] flex flex-col sm:flex-row gap-1.5 sm:gap-8 justify-between group">
-                <span className="text-[0.65rem] font-medium tracking-[0.25em] text-[var(--c-text-muted)] uppercase w-32 shrink-0 group-hover:text-[var(--c-accent)] transition-colors">
+                <span className="text-[0.875rem] font-medium text-[var(--c-text-muted)] w-36 shrink-0 group-hover:text-[var(--c-text-main)] transition-colors">
                   {location.box1.title}
                 </span>
-                <div className="text-[var(--c-text-main)] text-[0.95rem] font-light leading-[1.75] flex-1">
+                <div className="text-[var(--c-text-main)] text-[0.98rem] font-normal leading-[1.65] flex-1">
                   {location.box1.value1} <br />
                   {location.box1.value2}
                 </div>
               </div>
               <div className="py-5 sm:py-6 border-t border-[rgba(var(--c-primary-rgb),0.1)] flex flex-col sm:flex-row gap-1.5 sm:gap-8 justify-between group">
-                <span className="text-[0.65rem] font-medium tracking-[0.25em] text-[var(--c-text-muted)] uppercase w-32 shrink-0 group-hover:text-[var(--c-accent)] transition-colors">
+                <span className="text-[0.875rem] font-medium text-[var(--c-text-muted)] w-36 shrink-0 group-hover:text-[var(--c-text-main)] transition-colors">
                   {location.box2.title}
                 </span>
-                <div className="text-[var(--c-text-main)] text-[0.95rem] font-light leading-[1.75] flex-1">
+                <div className="text-[var(--c-text-main)] text-[0.98rem] font-normal leading-[1.65] flex-1">
                   {location.box2.value1} <br />
                   {location.box2.value2}
                 </div>
               </div>
               <div className="py-5 sm:py-6 border-y border-[rgba(var(--c-primary-rgb),0.1)] flex flex-col sm:flex-row gap-1.5 sm:gap-8 justify-between group">
-                <span className="text-[0.65rem] font-medium tracking-[0.25em] text-[var(--c-text-muted)] uppercase w-32 shrink-0 group-hover:text-[var(--c-accent)] transition-colors">
+                <span className="text-[0.875rem] font-medium text-[var(--c-text-muted)] w-36 shrink-0 group-hover:text-[var(--c-text-main)] transition-colors">
                   {location.box3.title}
                 </span>
-                <div className="text-[var(--c-text-main)] text-[0.95rem] font-light leading-[1.75] flex-1">
+                <div className="text-[var(--c-text-main)] text-[0.98rem] font-normal leading-[1.65] flex-1">
                   {location.box3.value1} <br />
                   {location.box3.value2}
                 </div>
