@@ -1,11 +1,17 @@
-import { useRef } from "react";
+import { memo, useRef } from "react";
 import { m, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { serif, globalData } from "../../data/content";
-import { srcSetFor } from "../../lib/img";
+import { dimsFor, srcSetFor } from "../../lib/img";
 
 const easeLuxury = [0.22, 1, 0.36, 1] as const;
 
-export function SpecialistPage() {
+const TIMELINE_MOBILE_POS: Record<string, string> = {
+  "/imagens/materiais1.webp": "object-[50%_65%] sm:object-center",
+  "/imagens/profissionalatuando.webp": "object-[50%_46%] sm:object-center",
+  "/imagens/clinica2.webp": "object-center",
+};
+
+export const SpecialistPage = memo(function SpecialistPage() {
   const { clinica, team, specialties_page } = globalData;
   const dr = team.members[0];
   const { hero, timeline } = specialties_page;
@@ -32,11 +38,14 @@ export function SpecialistPage() {
             initial={{ opacity: 0, scale: 0.92 }}
             animate={{ opacity: 0.18, scale: 1 }}
             transition={{ duration: 0.85, ease: easeLuxury }}
-            className="absolute inset-0 flex items-start justify-center pt-4 sm:pt-6 md:pt-8 z-0 select-none pointer-events-none will-change-transform"
+            className="absolute inset-0 flex items-start justify-center pt-4 sm:pt-6 md:pt-8 z-0 select-none pointer-events-none"
           >
             <img
               src={clinica.logoUrl}
               alt=""
+              width={100}
+              height={100}
+              decoding="async"
               aria-hidden="true"
               className="w-[72vw] sm:w-[58vw] md:w-[46vw] max-w-[640px] h-auto max-h-[82%] object-contain"
             />
@@ -47,7 +56,7 @@ export function SpecialistPage() {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.75, delay: 0.05, ease: easeLuxury }}
-            className="relative z-10 w-[92%] sm:w-[78%] md:w-[64%] lg:w-[54%] max-w-[740px] h-[92%] md:h-[94%] flex items-end justify-center will-change-transform"
+            className="relative z-10 w-[92%] sm:w-[78%] md:w-[64%] lg:w-[54%] max-w-[740px] h-[92%] md:h-[94%] flex items-end justify-center"
           >
             <img
               src={hero.imgUrl}
@@ -64,24 +73,24 @@ export function SpecialistPage() {
           </m.div>
 
           {/* Gradiente inferior para garantir contraste das informações sobre o jaleco branco */}
-          <div className="absolute inset-x-0 bottom-0 h-40 sm:h-44 bg-gradient-to-t from-[var(--c-dark-base)] via-[var(--c-dark-base)]/70 to-transparent z-10 pointer-events-none" />
+          <div className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[var(--c-dark-base)] via-[var(--c-dark-base)]/80 to-transparent z-10 pointer-events-none" />
 
           <m.div 
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.2, ease: easeLuxury }}
-            className="absolute inset-x-0 bottom-6 sm:bottom-8 z-20 pointer-events-none"
+            className="absolute inset-x-0 bottom-5 sm:bottom-8 z-20 pointer-events-none"
           >
-            <div className="max-w-[1440px] mx-auto px-5 sm:px-6 md:px-10 lg:px-12 xl:px-20 flex flex-col sm:flex-row sm:items-end justify-between gap-1.5 sm:gap-4">
-              <div className="text-white/95">
-                <p className="text-[0.82rem] font-medium text-[var(--c-accent)] mb-1">
+            <div className="max-w-[1440px] mx-auto px-5 sm:px-6 md:px-10 lg:px-12 xl:px-20 flex items-end justify-between gap-3 sm:gap-4">
+              <div className="min-w-0 text-white/95">
+                <p className="text-[0.78rem] sm:text-[0.82rem] font-medium text-[var(--c-accent)] mb-1">
                   {hero.badge}
                 </p>
-                <h1 style={serif} className="text-[1.45rem] sm:text-[1.7rem] md:text-[1.95rem] font-normal tracking-[-0.02em] leading-[1.1]">
+                <h1 style={serif} className="text-[1.32rem] sm:text-[1.7rem] md:text-[1.95rem] font-normal tracking-[-0.02em] leading-[1.1]">
                   {dr.name}
                 </h1>
               </div>
-              <div className="text-white/70 text-[0.82rem] font-normal sm:text-right shrink-0">
+              <div className="text-white/75 text-[0.76rem] sm:text-[0.82rem] font-normal text-right shrink-0 pb-0.5">
                 {dr.cro}
               </div>
             </div>
@@ -97,6 +106,7 @@ export function SpecialistPage() {
               <div className="flex flex-col gap-16 sm:gap-24 lg:gap-32 relative z-10">
                 {timeline.map((item, i) => {
                   const isEven = i % 2 === 0;
+                  const dims = dimsFor(item.img);
                   return (
                     <m.div
                       key={i}
@@ -124,7 +134,7 @@ export function SpecialistPage() {
                       </div>
 
                       <div className="w-full md:w-1/2 flex justify-start md:justify-center pl-8 sm:pl-11 md:pl-0">
-                        <div className="relative w-full max-w-[280px] sm:max-w-[320px] aspect-[3/4.2] overflow-hidden rounded-[1.75rem] md:rounded-[2rem] bg-[var(--c-light-surface)] shadow-[0_20px_60px_rgba(0,0,0,0.06)]">
+                        <div className="relative w-full max-w-[340px] sm:max-w-[320px] aspect-[4/3.8] sm:aspect-[3/4.2] overflow-hidden rounded-2xl sm:rounded-[1.75rem] md:rounded-[2rem] bg-[var(--c-light-surface)] shadow-[0_20px_60px_rgba(0,0,0,0.06)]">
                           <m.img
                             initial={shouldReduceMotion ? false : { scale: 1.14 }}
                             whileInView={{ scale: 1 }}
@@ -132,13 +142,15 @@ export function SpecialistPage() {
                             transition={{ duration: 1.1, ease: easeLuxury }}
                             src={item.img}
                             srcSet={srcSetFor(item.img)}
-                            sizes="(min-width: 640px) 320px, 280px"
+                            sizes="(min-width: 640px) 320px, 340px"
+                            width={dims?.width ?? 500}
+                            height={dims?.height ?? 750}
                             alt={item.title}
                             loading="lazy"
                             decoding="async"
-                            className="absolute inset-0 w-full h-full object-cover grayscale-[30%]"
+                            className={`absolute inset-0 w-full h-full object-cover ${TIMELINE_MOBILE_POS[item.img] ?? "object-center"} grayscale-[20%] sm:grayscale-[30%]`}
                           />
-                          <div className="absolute inset-0 border border-[rgba(var(--c-primary-rgb),0.1)] rounded-[1.75rem] md:rounded-[2rem] pointer-events-none" />
+                          <div className="absolute inset-0 border border-[rgba(var(--c-primary-rgb),0.1)] rounded-2xl sm:rounded-[1.75rem] md:rounded-[2rem] pointer-events-none" />
                         </div>
                       </div>
 
@@ -154,6 +166,6 @@ export function SpecialistPage() {
       </main>
     </div>
   );
-}
+});
 
 export default SpecialistPage;

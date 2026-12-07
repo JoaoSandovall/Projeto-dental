@@ -1,8 +1,8 @@
-import { useEffect, useRef, useState } from "react";
+import { memo, useEffect, useRef, useState } from "react";
 import { serif, globalData } from "../../data/content";
 import { Button } from "../ui/Button";
 
-export function Location() {
+export const Location = memo(function Location() {
   const { location, clinica } = globalData;
   const mapBoxRef = useRef<HTMLDivElement>(null);
   const [mapActive, setMapActive] = useState(false);
@@ -30,7 +30,7 @@ export function Location() {
   return (
     <section 
       id="localizacao" 
-      className="w-full bg-[var(--c-bg)] scroll-mt-20 sm:scroll-mt-24 xl:scroll-mt-28 py-16 sm:py-24 md:py-32 border-t border-[rgba(var(--c-primary-rgb),0.05)]"
+      className="w-full bg-[var(--c-bg)] scroll-mt-20 sm:scroll-mt-24 xl:scroll-mt-28 py-14 sm:py-24 md:py-32 border-t border-[rgba(var(--c-primary-rgb),0.05)]"
     >
       <div className="max-w-[1440px] mx-auto px-5 sm:px-6 md:px-10 lg:px-12 xl:px-20 grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-12 lg:gap-10 xl:gap-14">
         
@@ -84,7 +84,7 @@ export function Location() {
 
         <div
           ref={mapBoxRef}
-          className="lg:col-span-7 w-full h-[300px] sm:h-[380px] md:h-[420px] lg:h-auto lg:min-h-[500px] relative rounded-[1.5rem] md:rounded-[2rem] overflow-hidden bg-[var(--c-light-surface)] group shadow-[0_20px_50px_rgba(0,0,0,0.05)]"
+          className="lg:col-span-7 w-full h-[290px] sm:h-[380px] md:h-[420px] lg:h-auto lg:min-h-[500px] relative rounded-2xl md:rounded-[2rem] overflow-hidden bg-[var(--c-light-surface)] [contain:layout_paint] group shadow-[0_20px_50px_rgba(0,0,0,0.05)]"
         >
           {mapActive && (
             <iframe 
@@ -96,12 +96,12 @@ export function Location() {
               allowFullScreen={true} 
               loading="lazy" 
               referrerPolicy="no-referrer-when-downgrade" 
-              className="absolute inset-0 grayscale-[35%] md:grayscale-[100%] contrast-[1.05] md:contrast-[1.1] opacity-90 md:opacity-70 transition-all duration-700 ease-in-out group-hover:grayscale-0 group-hover:contrast-100 group-hover:opacity-100"
+              className="absolute inset-0 grayscale-[12%] md:grayscale-[100%] contrast-[1.03] md:contrast-[1.1] opacity-95 md:opacity-70 transition-[filter,opacity] duration-700 ease-in-out group-hover:grayscale-0 group-hover:contrast-100 group-hover:opacity-100"
             />
           )}
-          <div className="absolute inset-0 border border-[rgba(var(--c-primary-rgb),0.1)] rounded-[1.5rem] md:rounded-[2rem] pointer-events-none" />
+          <div className="absolute inset-0 border border-[rgba(var(--c-primary-rgb),0.1)] rounded-2xl md:rounded-[2rem] pointer-events-none" />
         </div>
       </div>
     </section>
   );
-}
+});

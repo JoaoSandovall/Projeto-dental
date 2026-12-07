@@ -1,17 +1,17 @@
-import { useState } from "react";
+import { memo, useState } from "react";
 import { Section } from "../ui/Section";
 import { serif, globalData } from "../../data/content";
 
-export function FAQ() {
+export const FAQ = memo(function FAQ() {
   const [activeFaq, setActiveFaq] = useState<number | null>(null);
 
   return (
     <Section>
       <div style={{ maxWidth: 720, margin: "0 auto" }}>
-        <div className="reveal text-center mb-10 sm:mb-14 md:mb-[4.5rem]">
+        <div className="reveal text-center mb-8 sm:mb-14 md:mb-[4.5rem]">
           <h2
             style={serif}
-            className="font-normal text-[clamp(2.1rem,1.3rem+2.5vw,3.4rem)] leading-[1.06] tracking-[-0.025em] text-[var(--c-text-main)]"
+            className="font-normal text-[clamp(2rem,1.3rem+2.5vw,3.4rem)] leading-[1.06] tracking-[-0.025em] text-[var(--c-text-main)]"
           >
             {globalData.faq.title}
           </h2>
@@ -46,4 +46,4 @@ export function FAQ() {
       </div>
     </Section>
   );
-}
+});

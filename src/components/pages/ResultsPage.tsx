@@ -1,22 +1,30 @@
-import { useRef, type CSSProperties } from "react";
+import { memo, useEffect, useRef, type CSSProperties } from "react";
 import { serif, globalData } from "../../data/content";
 import { Button } from "../ui/Button";
 
-function BeforeAfterSlider({ beforeImg, afterImg, labelBefore, labelAfter }: { beforeImg: string, afterImg: string, labelBefore: string, labelAfter: string }) {
+const BeforeAfterSlider = memo(function BeforeAfterSlider({ beforeImg, afterImg, labelBefore, labelAfter }: { beforeImg: string, afterImg: string, labelBefore: string, labelAfter: string }) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const rafRef = useRef<number>(0);
+  const latestPosRef = useRef("50");
+
+  useEffect(() => {
+    return () => {
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    };
+  }, []);
 
   return (
     <div
       ref={containerRef}
       style={{ "--pos": "50%" } as CSSProperties}
-      className="relative w-full aspect-[16/10] bg-[var(--c-bg)] overflow-hidden select-none rounded-2xl group"
+      className="relative w-full aspect-[16/10] bg-[var(--c-bg)] overflow-hidden select-none rounded-2xl [contain:layout_paint] group"
     >
       <img src={afterImg} alt="Resultado Depois" width={656} height={396} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover pointer-events-none" draggable={false} />
-      <img src={beforeImg} alt="Situação Antes" width={653} height={410} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover pointer-events-none will-change-[clip-path]" style={{ clipPath: "inset(0 calc(100% - var(--pos)) 0 0)" }} draggable={false} />
+      <img src={beforeImg} alt="Situação Antes" width={653} height={410} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover pointer-events-none group-hover:will-change-[clip-path] group-focus-within:will-change-[clip-path]" style={{ clipPath: "inset(0 calc(100% - var(--pos)) 0 0)" }} draggable={false} />
       
       <div className="absolute top-0 bottom-0 w-[1.5px] bg-white/80 pointer-events-none shadow-[0_0_15px_rgba(0,0,0,0.5)]" style={{ left: "calc(var(--pos) - 0.75px)" }}>
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-11 h-11 rounded-full flex items-center justify-center transition-all duration-300 bg-white/50 backdrop-blur-sm shadow-md border border-white/40 group-hover:bg-white/90 group-hover:scale-110 group-hover:shadow-xl">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--c-accent)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 18l-6-6 6-6" /><path d="M15 18l6-6-6-6" /></svg>
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-9 h-9 sm:w-11 sm:h-11 rounded-full flex items-center justify-center transition-[background-color,transform,box-shadow] duration-300 bg-white/55 backdrop-blur-sm shadow-md border border-white/45 group-hover:bg-white/90 group-hover:scale-110 group-hover:shadow-xl">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--c-accent)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="sm:w-[22px] sm:h-[22px]" aria-hidden="true"><path d="M9 18l-6-6 6-6" /><path d="M15 18l6-6-6-6" /></svg>
         </div>
       </div>
       
@@ -27,19 +35,25 @@ function BeforeAfterSlider({ beforeImg, afterImg, labelBefore, labelAfter }: { b
         step="0.1"
         defaultValue={50}
         onInput={(e) => {
-          containerRef.current?.style.setProperty("--pos", `${e.currentTarget.value}%`);
+          latestPosRef.current = e.currentTarget.value;
+          if (!rafRef.current) {
+            rafRef.current = requestAnimationFrame(() => {
+              rafRef.current = 0;
+              containerRef.current?.style.setProperty("--pos", `${latestPosRef.current}%`);
+            });
+          }
         }}
         className="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize z-10 m-0 p-0 touch-pan-y"
         aria-label="Controle deslizante de antes e depois"
       />
       
-      <div className="absolute bottom-3 left-3 sm:bottom-4 sm:left-4 bg-black/60 backdrop-blur-md border border-white/20 text-[#FFFFFF] text-[0.72rem] sm:text-[0.75rem] font-medium px-3 sm:px-3.5 py-1.5 rounded-full pointer-events-none leading-none">{labelBefore}</div>
-      <div className="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 bg-[rgba(var(--c-primary-rgb),0.86)] backdrop-blur-md border border-white/20 text-[#FFFFFF] text-[0.72rem] sm:text-[0.75rem] font-medium px-3 sm:px-3.5 py-1.5 rounded-full pointer-events-none leading-none">{labelAfter}</div>
+      <div className="absolute bottom-2.5 left-2.5 sm:bottom-4 sm:left-4 bg-black/65 backdrop-blur-md border border-white/20 text-[#FFFFFF] text-[0.68rem] sm:text-[0.75rem] font-medium px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full pointer-events-none leading-none">{labelBefore}</div>
+      <div className="absolute bottom-2.5 right-2.5 sm:bottom-4 sm:right-4 bg-[rgba(var(--c-primary-rgb),0.88)] backdrop-blur-md border border-white/20 text-[#FFFFFF] text-[0.68rem] sm:text-[0.75rem] font-medium px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full pointer-events-none leading-none">{labelAfter}</div>
     </div>
   );
-}
+});
 
-export function ResultsPage({ goTo }: { goTo: (id: string) => void }) {
+export const ResultsPage = memo(function ResultsPage({ goTo }: { goTo: (id: string) => void }) {
   const { results_page } = globalData;
 
   return (
@@ -61,10 +75,10 @@ export function ResultsPage({ goTo }: { goTo: (id: string) => void }) {
           </div>
         </div>
         
-        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 md:px-14 lg:px-16 xl:px-24 -mt-14 sm:-mt-20 md:-mt-28 relative z-20 pb-16 sm:pb-20 md:pb-24">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-10 xl:gap-14">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 md:px-14 lg:px-16 xl:px-24 -mt-14 sm:-mt-20 md:-mt-28 relative z-20 pb-14 sm:pb-20 md:pb-24">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-7 sm:gap-10 xl:gap-14">
             {results_page.cases.map((item, index) => (
-              <div key={index} className="flex flex-col anim-fade-up bg-white rounded-[1.75rem] sm:rounded-[2rem] p-3 shadow-[0_15px_50px_rgba(var(--c-primary-rgb),0.08)] border border-[rgba(var(--c-primary-rgb),0.05)]" style={{ animationDelay: `${(index % 2) * 200 + 100}ms` }}>
+              <div key={index} className="flex flex-col anim-fade-up bg-white rounded-[1.5rem] sm:rounded-[2rem] p-2.5 sm:p-3 shadow-[0_15px_50px_rgba(var(--c-primary-rgb),0.08)] border border-[rgba(var(--c-primary-rgb),0.05)]" style={{ animationDelay: `${(index % 2) * 200 + 100}ms` }}>
                 <BeforeAfterSlider 
                   beforeImg={item.beforeImg} 
                   afterImg={item.afterImg} 
@@ -110,4 +124,4 @@ export function ResultsPage({ goTo }: { goTo: (id: string) => void }) {
       </main>
     </div>
   );
-}
+});

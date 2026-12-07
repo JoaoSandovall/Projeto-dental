@@ -1,18 +1,23 @@
+import { memo } from "react";
 import { serif, globalData } from "../../data/content";
 
-export function Footer() {
+export const Footer = memo(function Footer() {
   const { clinica, footer } = globalData;
 
   return (
-    <footer className="pt-16 sm:pt-20 md:pt-24 pb-[calc(5.5rem+env(safe-area-inset-bottom,0px))] md:pb-[max(2.5rem,env(safe-area-inset-bottom,2.5rem))] bg-[var(--c-primary)]">
+    <footer className="pt-14 sm:pt-20 md:pt-24 pb-[calc(5.5rem+env(safe-area-inset-bottom,0px))] md:pb-[max(2.5rem,env(safe-area-inset-bottom,2.5rem))] bg-[var(--c-primary)]">
       <div className="max-w-[1440px] mx-auto px-5 sm:px-6 md:px-10 lg:px-12 xl:px-20">
         
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 sm:gap-12 lg:gap-8 mb-12 md:mb-16">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-8 mb-10 sm:mb-12 md:mb-16">
           <div className="sm:col-span-2 lg:col-span-5">
             <div className="flex items-center gap-3 mb-5">
               <img 
                 src={clinica.logoUrl} 
                 alt={`Logo ${clinica.nome}`} 
+                width={48}
+                height={48}
+                loading="lazy"
+                decoding="async"
                 className="h-10 md:h-12 w-auto object-contain shrink-0" 
               />
               <span style={serif} className="font-normal text-[1.25rem] tracking-[-0.015em] text-white">
@@ -59,14 +64,14 @@ export function Footer() {
             </div>
           </div>
 
-          {/* COLUNA ESPECIALIDADES (Agora puxa de clinica.endereco.comodidades) */}
-          <div className="lg:col-span-3">
-            <div className="text-[0.875rem] font-medium text-white mb-5">
+          {/* COLUNA ESPECIALIDADES */}
+          <div className="lg:col-span-3 pt-6 border-t border-white/8 sm:pt-0 sm:border-t-0">
+            <div className="text-[0.875rem] font-medium text-white mb-4 sm:mb-5">
               Especialidades
             </div>
-            <ul className="flex flex-col gap-3">
+            <ul className="flex flex-col gap-2.5 sm:gap-3">
               {clinica.endereco.comodidades.map((item) => (
-                <li key={item} className="text-white/68 text-[0.92rem] font-normal transition-colors duration-300">
+                <li key={item} className="text-white/68 text-[0.9rem] sm:text-[0.92rem] font-normal transition-colors duration-300">
                   {item}
                 </li>
               ))}
@@ -74,18 +79,28 @@ export function Footer() {
           </div>
 
           {/* COLUNA CONTATO */}
-          <div className="lg:col-span-4">
-            <div className="text-[0.875rem] font-medium text-white mb-5">
+          <div className="lg:col-span-4 pt-6 border-t border-white/8 sm:pt-0 sm:border-t-0">
+            <div className="text-[0.875rem] font-medium text-white mb-4 sm:mb-5">
               {footer.title_contato}
             </div>
-            <ul className="flex flex-col gap-3 text-white/68 text-[0.92rem] font-normal">
+            <ul className="flex flex-col gap-2.5 sm:gap-3 text-white/68 text-[0.9rem] sm:text-[0.92rem] font-normal">
               <li>{clinica.endereco.edificio}</li>
               <li>{clinica.endereco.bairroCidade}</li>
-              <li className="transition-colors duration-300 hover:text-[var(--c-accent)]">
-                {clinica.contato.telefoneLabel}
+              <li>
+                <a
+                  href={`tel:+55${clinica.contato.telefoneLabel.replace(/\D/g, "")}`}
+                  className="transition-colors duration-300 hover:text-[var(--c-accent)]"
+                >
+                  {clinica.contato.telefoneLabel}
+                </a>
               </li>
-              <li className="break-words transition-colors duration-300 hover:text-[var(--c-accent)]">
-                {clinica.contato.emailLabel}
+              <li className="break-words">
+                <a
+                  href={`mailto:${clinica.contato.emailLabel}`}
+                  className="transition-colors duration-300 hover:text-[var(--c-accent)]"
+                >
+                  {clinica.contato.emailLabel}
+                </a>
               </li>
             </ul>
           </div>
@@ -99,4 +114,4 @@ export function Footer() {
       </div>
     </footer>
   );
-}
+});

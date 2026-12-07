@@ -1,9 +1,9 @@
-import { useRef } from "react";
+import { memo, useRef } from "react";
 import { m, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { serif, globalData } from "../../data/content";
 import { Button } from "../ui/Button";
 
-function ScrollLinkedItem({ item, index }: { item: { title: string; content: string }; index: number }) {
+const ScrollLinkedItem = memo(function ScrollLinkedItem({ item, index }: { item: { title: string; content: string }; index: number }) {
   const itemRef = useRef<HTMLDivElement>(null);
   const shouldReduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({
@@ -17,13 +17,13 @@ function ScrollLinkedItem({ item, index }: { item: { title: string; content: str
     <m.div 
       ref={itemRef}
       style={shouldReduceMotion ? undefined : { opacity, y }}
-      className="flex flex-col border-t border-[rgba(var(--c-primary-rgb),0.1)] py-10 sm:py-14 md:py-16 lg:first:pt-8 last:pb-0 group will-change-transform"
+      className="flex flex-col border-t border-[rgba(var(--c-primary-rgb),0.1)] py-8 sm:py-12 md:py-16 first:pt-7 lg:first:pt-8 last:pb-0 group"
     >
-      <span style={serif} className="text-[var(--c-text-muted)] italic text-[1.15rem] md:text-[1.25rem] font-normal mb-3 md:mb-5 block tabular-nums">
+      <span style={serif} className="text-[var(--c-text-muted)] italic text-[1.08rem] sm:text-[1.15rem] md:text-[1.25rem] font-normal mb-2 sm:mb-3 md:mb-5 block tabular-nums">
         0{index + 1}
       </span>
       <h3 
-        className="text-[1.65rem] sm:text-[2rem] md:text-[2.35rem] lg:text-[2.65rem] text-[var(--c-text-main)] font-normal tracking-[-0.02em] leading-[1.1] mb-4 md:mb-5 transition-colors duration-500 group-hover:text-[var(--c-accent-hover)]" 
+        className="text-[1.55rem] sm:text-[2rem] md:text-[2.35rem] lg:text-[2.65rem] text-[var(--c-text-main)] font-normal tracking-[-0.02em] leading-[1.12] mb-3 sm:mb-4 md:mb-5 transition-colors duration-500 group-hover:text-[var(--c-accent-hover)]" 
         style={serif}
       >
         {item.title}
@@ -33,9 +33,9 @@ function ScrollLinkedItem({ item, index }: { item: { title: string; content: str
       </p>
     </m.div>
   );
-}
+});
 
-export function Methodology() {
+export const Methodology = memo(function Methodology() {
   const { title1, title2, title3, desc, btn, list } = globalData.convenios;
 
   const goToContact = (e: React.MouseEvent) => {
@@ -44,8 +44,8 @@ export function Methodology() {
   };
 
   return (
-    <section id="metodologia" className="relative bg-[var(--c-bg)] scroll-mt-20 sm:scroll-mt-24 xl:scroll-mt-28 py-16 sm:py-24 md:py-32">
-      <div className="max-w-[1440px] mx-auto px-5 sm:px-6 md:px-10 lg:px-12 xl:px-20 flex flex-col lg:flex-row items-start gap-10 sm:gap-12 lg:gap-20 xl:gap-24">
+    <section id="metodologia" className="relative bg-[var(--c-bg)] scroll-mt-20 sm:scroll-mt-24 xl:scroll-mt-28 py-14 sm:py-24 md:py-32">
+      <div className="max-w-[1440px] mx-auto px-5 sm:px-6 md:px-10 lg:px-12 xl:px-20 flex flex-col lg:flex-row items-start gap-8 sm:gap-12 lg:gap-20 xl:gap-24">
         
         {/* Lado Fixo */}
         <div className="w-full lg:w-5/12 lg:sticky lg:top-32 flex flex-col justify-center">
@@ -82,4 +82,4 @@ export function Methodology() {
       </div>
     </section>
   );
-}
+});

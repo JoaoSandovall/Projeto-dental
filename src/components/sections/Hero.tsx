@@ -27,16 +27,16 @@ const StatLedgerRow = memo(function StatLedgerRow({
   return (
     <div
       ref={ref}
-      className="min-w-0 flex flex-col lg:flex-row lg:items-baseline lg:justify-between gap-1 lg:gap-4 lg:py-3.5 lg:border-t lg:border-[rgba(var(--c-primary-rgb),0.1)]"
+      className="min-w-0 flex flex-col items-center text-center md:items-start md:text-left lg:flex-row lg:items-baseline lg:justify-between gap-1 lg:gap-4 px-1 md:px-0 lg:py-3.5 lg:border-t lg:border-[rgba(var(--c-primary-rgb),0.1)]"
     >
       <div
         style={serif}
-        className="text-[1.45rem] sm:text-[1.85rem] lg:text-[2rem] leading-none font-normal text-[var(--c-text-main)] tracking-[-0.02em] tabular-nums"
+        className="text-[1.5rem] sm:text-[1.85rem] lg:text-[2rem] leading-none font-normal text-[var(--c-text-main)] tracking-[-0.02em] tabular-nums"
       >
         {display}
         <span className="text-[var(--c-accent)]">{suffix}</span>
       </div>
-      <div className="text-[0.72rem] sm:text-[0.8rem] text-[var(--c-text-muted)] font-normal leading-snug lg:text-right first-letter:uppercase break-words">
+      <div className="text-[0.72rem] sm:text-[0.8rem] text-[var(--c-text-muted)] font-normal leading-tight sm:leading-snug lg:text-right first-letter:uppercase break-words">
         {label}
       </div>
     </div>
@@ -128,7 +128,7 @@ const ClinicalDiptych = memo(function ClinicalDiptych({
         }
         className="group relative block w-full text-left rounded-[2px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--c-primary)]"
       >
-        <div className="relative w-full aspect-[16/10] overflow-hidden bg-[var(--c-dark-base)] rounded-[2px] border border-[rgba(var(--c-primary-rgb),0.12)]">
+        <div className="relative w-full aspect-[16/10] overflow-hidden bg-[var(--c-dark-base)] rounded-lg md:rounded-[2px] border border-[rgba(var(--c-primary-rgb),0.12)]">
           <img
             src={afterImg}
             alt={`${labelAfter} — ${category}`}
@@ -150,7 +150,7 @@ const ClinicalDiptych = memo(function ClinicalDiptych({
             decoding="async"
             draggable={false}
             style={{ clipPath: "inset(0 100% 0 0)" }}
-            className="absolute inset-0 w-full h-full object-cover pointer-events-none grayscale-[35%] contrast-105"
+            className="absolute inset-0 w-full h-full object-cover pointer-events-none grayscale-[35%] contrast-105 group-hover:will-change-[clip-path]"
           />
           <div
             ref={wipeLineRef}
@@ -158,6 +158,13 @@ const ClinicalDiptych = memo(function ClinicalDiptych({
             style={{ opacity: 0 }}
             className="absolute inset-0 border-r-[1.5px] border-[var(--c-accent)] pointer-events-none z-10"
           />
+          {/* Selo discreto apenas no celular indicando estado atual e convite ao toque */}
+          <span
+            aria-hidden="true"
+            className="md:hidden absolute bottom-2.5 right-2.5 z-10 px-2.5 py-1 rounded-full bg-black/55 backdrop-blur-sm border border-white/15 text-[0.68rem] text-white/90 font-normal leading-none pointer-events-none"
+          >
+            Toque para comparar
+          </span>
         </div>
       </button>
 
@@ -205,7 +212,7 @@ const ClinicalDiptych = memo(function ClinicalDiptych({
   );
 });
 
-export function Hero({ goTo }: { goTo: (id: string) => void }) {
+export const Hero = memo(function Hero({ goTo }: { goTo: (id: string) => void }) {
   const { hero, clinica, results_cta, results_page } = globalData;
   const featuredCase = results_page.cases[0];
   const sectionRef = useRef<HTMLElement>(null);
@@ -290,6 +297,11 @@ export function Hero({ goTo }: { goTo: (id: string) => void }) {
         .to("[data-hero-headline]", { y: -16, ease: "none" }, 0);
     }, root);
 
+    const onTransitionDone = () => {
+      if (active) ScrollTrigger.refresh();
+    };
+    window.addEventListener("page-transition-done", onTransitionDone);
+
     if (document.fonts && document.fonts.status !== "loaded") {
       document.fonts.ready.then(() => {
         if (active) ScrollTrigger.refresh();
@@ -298,6 +310,7 @@ export function Hero({ goTo }: { goTo: (id: string) => void }) {
 
     return () => {
       active = false;
+      window.removeEventListener("page-transition-done", onTransitionDone);
       mm.revert();
     };
   }, []);
@@ -306,7 +319,7 @@ export function Hero({ goTo }: { goTo: (id: string) => void }) {
     <section
       ref={sectionRef}
       id="inicio"
-      className="relative bg-[var(--c-bg)] pt-[calc(var(--header-h)+1.5rem+env(safe-area-inset-top,0px))] sm:pt-[calc(var(--header-h)+2rem+env(safe-area-inset-top,0px))] lg:pt-[calc(var(--header-h)+2.25rem)] pb-14 sm:pb-20 lg:pb-24 overflow-x-clip"
+      className="relative bg-[var(--c-bg)] pt-[calc(var(--header-h)+1rem+env(safe-area-inset-top,0px))] sm:pt-[calc(var(--header-h)+2rem+env(safe-area-inset-top,0px))] lg:pt-[calc(var(--header-h)+2.25rem)] pb-12 sm:pb-20 lg:pb-24 overflow-x-clip"
     >
       <div className="max-w-[1440px] w-full mx-auto px-5 sm:px-6 md:px-10 lg:px-12 xl:px-20 flex flex-col">
         {/* ======================================================
@@ -314,11 +327,11 @@ export function Hero({ goTo }: { goTo: (id: string) => void }) {
             ====================================================== */}
         <div
           data-hero-headline
-          className="text-center mx-auto max-w-4xl mb-8 sm:mb-10 lg:mb-10 xl:mb-12"
+          className="text-center mx-auto max-w-4xl mb-6 sm:mb-10 lg:mb-10 xl:mb-12"
         >
           <h1
             style={serif}
-            className="text-[clamp(2.15rem,1.3rem+3.8vw,4.6rem)] leading-[1.05] font-normal text-[var(--c-text-main)] tracking-[-0.028em]"
+            className="text-[clamp(1.82rem,0.9rem+4.5vw,4.6rem)] leading-[1.06] sm:leading-[1.05] font-normal text-[var(--c-text-main)] tracking-[-0.028em]"
           >
             <span className="block overflow-hidden pb-3 -mb-2.5">
               <span data-hero-line className="block">
@@ -339,14 +352,14 @@ export function Hero({ goTo }: { goTo: (id: string) => void }) {
         {/* ======================================================
             PALCO TRIPARTITE — MOBILE (1 COL) | TABLET (MONÓLITO + 2 COLS) | DESKTOP (3 COLS)
             ====================================================== */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_clamp(300px,30vw,430px)_minmax(0,1fr)] max-w-[440px] md:max-w-[780px] lg:max-w-none mx-auto w-full gap-8 sm:gap-9 md:gap-x-10 md:gap-y-10 lg:gap-8 xl:gap-12 items-stretch">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_clamp(300px,30vw,430px)_minmax(0,1fr)] max-w-[440px] md:max-w-[780px] lg:max-w-none mx-auto w-full gap-7 sm:gap-9 md:gap-x-10 md:gap-y-10 lg:gap-8 xl:gap-12 items-stretch">
           {/* ALA ESQUERDA — Narrativa + CTA + Direção Clínica */}
           <div
             data-hero-wing-left
-            className="order-2 lg:order-1 flex flex-col justify-between gap-7 sm:gap-8 lg:py-3"
+            className="order-2 lg:order-1 flex flex-col justify-between gap-6 sm:gap-8 lg:py-3"
           >
-            <div data-hero-fade className="flex flex-col gap-6 sm:gap-7 lg:gap-8">
-              <p className="text-[var(--c-text-muted)] text-[0.96rem] sm:text-[0.98rem] xl:text-[1.02rem] font-normal leading-[1.68] max-w-[38ch]">
+            <div data-hero-fade className="flex flex-col items-center md:items-start gap-5 sm:gap-7 lg:gap-8">
+              <p className="text-center md:text-left text-[var(--c-text-muted)] text-[0.95rem] sm:text-[0.98rem] xl:text-[1.02rem] font-normal leading-[1.66] sm:leading-[1.68] max-w-[36ch] sm:max-w-[38ch]">
                 {hero.desc1}{" "}
                 <strong className="font-semibold text-[var(--c-text-main)]">
                   {hero.descBold}
@@ -366,25 +379,25 @@ export function Hero({ goTo }: { goTo: (id: string) => void }) {
 
             <div
               data-hero-fade
-              className="pt-5 border-t border-[rgba(var(--c-primary-rgb),0.1)] flex items-baseline justify-between md:flex-col md:items-start gap-1"
+              className="pt-4 sm:pt-5 border-t border-[rgba(var(--c-primary-rgb),0.1)] flex items-baseline justify-between md:flex-col md:items-start gap-1"
             >
-              <span className="text-[0.85rem] font-medium text-[var(--c-text-main)]">
+              <span className="text-[0.84rem] sm:text-[0.85rem] font-medium text-[var(--c-text-main)]">
                 {hero.badgeTitle}
               </span>
-              <span className="text-[0.82rem] font-normal text-[var(--c-text-muted)]">
+              <span className="text-[0.8rem] sm:text-[0.82rem] font-normal text-[var(--c-text-muted)]">
                 {hero.badgeDesc}
               </span>
             </div>
           </div>
 
-          {/* EIXO CENTRAL — MONÓLITO ARQUITETÔNICO 3:4 (hero.webp / hero-sm.webp) */}
+          {/* EIXO CENTRAL — MONÓLITO ARQUITETÔNICO (enquadramento 4:4.5 focado na parede iluminada no mobile; 3:4 original no sm+) */}
           <div
             data-hero-monolith-stage
             className="order-1 md:col-span-2 lg:col-span-1 lg:order-2 w-full max-w-[380px] sm:max-w-[400px] lg:max-w-none mx-auto relative"
           >
             <div
               data-hero-monolith
-              className="relative w-full aspect-[3/4] overflow-hidden bg-[var(--c-light-surface)] rounded-[2px]"
+              className="relative w-full aspect-[4/4.5] sm:aspect-[3/4] overflow-hidden bg-[var(--c-light-surface)] rounded-xl sm:rounded-[2px]"
             >
               <img
                 data-hero-monolith-img
@@ -396,11 +409,11 @@ export function Hero({ goTo }: { goTo: (id: string) => void }) {
                 alt={clinica.nome}
                 fetchPriority="high"
                 decoding="async"
-                className="w-full h-full object-cover object-center"
+                className="w-full h-full object-cover object-[60%_50%] sm:object-center"
               />
               <div
                 aria-hidden="true"
-                className="absolute inset-0 border border-black/8 pointer-events-none"
+                className="absolute inset-0 border border-black/8 rounded-xl sm:rounded-[2px] pointer-events-none"
               />
             </div>
           </div>
@@ -408,7 +421,7 @@ export function Hero({ goTo }: { goTo: (id: string) => void }) {
           {/* ALA DIREITA — Díptico Clínico (antes/depois) + Índice de Especificações */}
           <div
             data-hero-wing-right
-            className="order-3 flex flex-col justify-between gap-7 sm:gap-8 lg:py-3"
+            className="order-3 flex flex-col justify-between gap-6 sm:gap-8 lg:py-3"
           >
             <ClinicalDiptych
               beforeImg={featuredCase.beforeImg}
@@ -421,7 +434,7 @@ export function Hero({ goTo }: { goTo: (id: string) => void }) {
 
             <div
               data-hero-fade
-              className="grid grid-cols-3 lg:grid-cols-1 gap-2.5 sm:gap-4 lg:gap-0 pt-5 lg:pt-0 border-t lg:border-t-0 lg:border-b border-[rgba(var(--c-primary-rgb),0.1)]"
+              className="grid grid-cols-3 lg:grid-cols-1 divide-x divide-[rgba(var(--c-primary-rgb),0.1)] md:divide-x-0 gap-1 sm:gap-4 lg:gap-0 pt-5 lg:pt-0 border-t lg:border-t-0 lg:border-b border-[rgba(var(--c-primary-rgb),0.1)]"
             >
               {hero.stats.map((stat, index) => (
                 <StatLedgerRow
@@ -438,4 +451,4 @@ export function Hero({ goTo }: { goTo: (id: string) => void }) {
       </div>
     </section>
   );
-}
+});

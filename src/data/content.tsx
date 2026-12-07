@@ -1,5 +1,4 @@
 import { CSSProperties } from "react";
-import { Smile, Sparkles, Shield, Users, CheckCircle, Heart } from "lucide-react";
 
 export const serif: CSSProperties = {
   fontFamily: "'Newsreader', Georgia, serif",
@@ -104,12 +103,12 @@ export const globalData = {
     desc2: ", atuando sempre sob rígidos protocolos de qualidade e biossegurança.",
     btn: "Ver portfólio clínico",
     list: [
-      { icon: <Sparkles size={28} strokeWidth={1.2} />, title: "Lentes em Resina", desc: "Correção de assimetrias, diastemas e cor com material de alta durabilidade e polimento contínuo." },
-      { icon: <CheckCircle size={28} strokeWidth={1.2} />, title: "Clareamento Clínico", desc: "Protocolos supervisionados com agentes químicos controlados para clarear sem hiperestesia (sensibilidade)." },
-      { icon: <Shield size={28} strokeWidth={1.2} />, title: "Reabilitação Oral", desc: "Tratamento de bruxismo e perdas dentárias múltiplas para restabelecer a estabilidade e a oclusão." },
-      { icon: <Smile size={28} strokeWidth={1.2} />, title: "Plástica Gengival", desc: "Intervenção cirúrgica milimétrica para alinhar zênites e corrigir o aspecto de sorriso gengival." },
-      { icon: <Heart size={28} strokeWidth={1.2} />, title: "Controle de Manutenção", desc: "Acompanhamento periódico preventivo, garantindo a extensão da vida útil das restaurações estéticas." },
-      { icon: <Users size={28} strokeWidth={1.2} />, title: "Diagnóstico Digital", desc: "Documentação fotográfica especializada e moldagens precisas que guiam cada etapa do planejamento." }
+      { title: "Lentes em Resina", desc: "Correção de assimetrias, diastemas e cor com material de alta durabilidade e polimento contínuo." },
+      { title: "Clareamento Clínico", desc: "Protocolos supervisionados com agentes químicos controlados para clarear sem hiperestesia (sensibilidade)." },
+      { title: "Reabilitação Oral", desc: "Tratamento de bruxismo e perdas dentárias múltiplas para restabelecer a estabilidade e a oclusão." },
+      { title: "Plástica Gengival", desc: "Intervenção cirúrgica milimétrica para alinhar zênites e corrigir o aspecto de sorriso gengival." },
+      { title: "Controle de Manutenção", desc: "Acompanhamento periódico preventivo, garantindo a extensão da vida útil das restaurações estéticas." },
+      { title: "Diagnóstico Digital", desc: "Documentação fotográfica especializada e moldagens precisas que guiam cada etapa do planejamento." }
     ]
   },
 

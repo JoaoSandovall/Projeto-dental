@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { memo, useState, useEffect } from "react";
 import { Twirl as Hamburger } from "hamburger-react";
 import { m, AnimatePresence } from "framer-motion";
 import { serif, globalData } from "../../data/content";
@@ -59,7 +59,7 @@ const navLinks = [
   { label: "Contato", href: "contato", isPage: false },
 ];
 
-export function Header({ goTo }: { goTo: (id: string) => void }) {
+export const Header = memo(function Header({ goTo }: { goTo: (id: string) => void }) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const { clinica } = globalData;
@@ -112,12 +112,12 @@ export function Header({ goTo }: { goTo: (id: string) => void }) {
 
   const goHome = () => handleNav("inicio", false);
 
-  const spacerTransition = "transition-[max-width] duration-700 ease-in-out";
+  const spacerTransition = "transition-[max-width] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]";
 
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-[9999] pt-[env(safe-area-inset-top,0px)] transition-[background-color,border-color,box-shadow,backdrop-filter] duration-500 ease-out ${
+        className={`fixed inset-x-0 top-0 z-[9999] pt-[env(safe-area-inset-top,0px)] transition-[background-color,border-color,box-shadow] duration-500 ease-out ${
           scrolled || menuOpen
             ? "bg-white/95 backdrop-blur-md shadow-[0_4px_28px_rgba(0,0,0,0.04)] border-b border-black/5"
             : "bg-transparent border-b border-transparent"
@@ -141,6 +141,9 @@ export function Header({ goTo }: { goTo: (id: string) => void }) {
               <img
                 src={clinica.logoUrl}
                 alt="Logo Vivere Odontologia"
+                width={44}
+                height={44}
+                decoding="async"
                 className="h-9 xl:h-11 w-auto object-contain"
               />
               <div className="flex flex-col text-[var(--c-text-main)] tracking-[-0.02em] text-left font-normal" style={serif}>
@@ -152,7 +155,7 @@ export function Header({ goTo }: { goTo: (id: string) => void }) {
             {/* Espaçador Dinâmico Esquerdo */}
             <div 
               className={`flex-1 min-w-4 w-full ${spacerTransition}`} 
-              style={{ maxWidth: scrolled ? "44px" : "1200px" }} 
+              style={{ maxWidth: scrolled ? "44px" : "260px" }} 
             />
 
             <nav aria-label="Navegação Principal" className="flex items-center gap-5 xl:gap-8 shrink-0">
@@ -174,7 +177,7 @@ export function Header({ goTo }: { goTo: (id: string) => void }) {
             {/* Espaçador Dinâmico Direito */}
             <div 
               className={`flex-1 min-w-4 w-full ${spacerTransition}`} 
-              style={{ maxWidth: scrolled ? "44px" : "1200px" }} 
+              style={{ maxWidth: scrolled ? "44px" : "260px" }} 
             />
 
             <m.button
@@ -197,6 +200,9 @@ export function Header({ goTo }: { goTo: (id: string) => void }) {
               <img
                 src={clinica.logoUrl}
                 alt="Logo Vivere Odontologia"
+                width={40}
+                height={40}
+                decoding="async"
                 className="h-9 md:h-10 w-auto object-contain shrink-0"
               />
               <div className="flex flex-col text-[var(--c-text-main)] tracking-[-0.02em] font-normal leading-none" style={serif}>
@@ -228,7 +234,7 @@ export function Header({ goTo }: { goTo: (id: string) => void }) {
               exit="hidden"
               className="lg:hidden w-full bg-[#FFFFFF] shadow-2xl border-t border-[rgba(var(--c-primary-rgb),0.06)] overflow-hidden"
             >
-              <div className="py-4 px-5 sm:px-6 md:px-10 pb-[max(2rem,env(safe-area-inset-bottom,2rem))] flex flex-col max-h-[calc(100dvh-var(--header-h)-env(safe-area-inset-top,0px))] overflow-y-auto overscroll-y-contain">
+              <div className="py-3 px-5 sm:px-6 md:px-10 pb-[max(1.75rem,env(safe-area-inset-bottom,1.75rem))] flex flex-col max-h-[calc(100dvh-var(--header-h)-env(safe-area-inset-top,0px))] overflow-y-auto overscroll-y-contain">
                 {navLinks.map((link) => (
                   <m.button 
                     type="button"
@@ -237,19 +243,44 @@ export function Header({ goTo }: { goTo: (id: string) => void }) {
                     onTouchStart={link.isPage ? () => preloadRoute(link.href) : undefined}
                     onClick={() => handleNav(link.href, link.isPage)} 
                     style={serif}
-                    className="group w-full flex items-center justify-between text-left text-[1.4rem] sm:text-[1.5rem] font-normal text-[var(--c-text-main)] py-3.5 min-h-[48px] border-b border-[rgba(var(--c-primary-rgb),0.08)] tracking-[-0.015em] cursor-pointer active:text-[var(--c-accent)] transition-colors"
+                    className="group w-full flex items-center justify-between text-left text-[1.35rem] sm:text-[1.48rem] font-normal text-[var(--c-text-main)] py-3.5 min-h-[48px] border-b border-[rgba(var(--c-primary-rgb),0.08)] tracking-[-0.015em] cursor-pointer active:text-[var(--c-accent-hover)] transition-colors"
                   >
                     <span>{link.label}</span>
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                      className="text-[var(--c-text-light)] group-active:text-[var(--c-accent-hover)] shrink-0"
+                    >
+                      {link.isPage ? (
+                        <>
+                          <path d="M7 17L17 7" />
+                          <path d="M8 7h9v9" />
+                        </>
+                      ) : (
+                        <path d="M9 18l6-6-6-6" />
+                      )}
+                    </svg>
                   </m.button>
                 ))}
                 <m.button 
                   type="button"
                   variants={mobileLinkVariants as any}
                   onClick={() => handleNav("contato", false)} 
-                  className="mt-6 px-5 py-3.5 min-h-[48px] text-[0.92rem] font-medium text-center rounded-full tracking-[-0.005em] transition-all bg-[var(--c-primary)] text-white active:scale-[0.98] hover:bg-black cursor-pointer block shadow-md"
+                  className="mt-5 px-5 py-3.5 min-h-[48px] text-[0.92rem] font-medium text-center rounded-full tracking-[-0.005em] transition-[background-color,transform] duration-200 bg-[var(--c-primary)] text-white active:scale-[0.98] hover:bg-black cursor-pointer block shadow-md"
                 >
                   Agendar Consulta
                 </m.button>
+                <div className="mt-4 pt-3 flex items-center justify-between gap-2 text-[0.76rem] text-[var(--c-text-muted)]">
+                  <span>{clinica.endereco.bairroCidade}</span>
+                  <span className="tabular-nums">{clinica.contato.telefoneLabel}</span>
+                </div>
               </div>
             </m.nav>
           )}
@@ -264,4 +295,4 @@ export function Header({ goTo }: { goTo: (id: string) => void }) {
       />
     </>
   );
-}
+});

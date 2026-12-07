@@ -1,6 +1,7 @@
-import { useState, useEffect, useRef, type PointerEvent as ReactPointerEvent } from "react";
+import { memo, useState, useEffect, useRef, type PointerEvent as ReactPointerEvent } from "react";
 import { m, useMotionValue, useSpring } from "framer-motion";
 import { serif, globalData } from "../../data/content";
+import { dimsFor } from "../../lib/img";
 
 // Sequência calculada uma única vez fora do componente
 const gallery = globalData.about.gallery;
@@ -26,7 +27,7 @@ function getViewportTier(): ViewportTier {
   return "desktop";
 }
 
-export function About() {
+export const About = memo(function About() {
   const [currentIndex, setCurrentIndex] = useState(60);
   const [tier, setTier] = useState<ViewportTier>(getViewportTier);
   const isMobile = tier === "mobile";
@@ -132,10 +133,10 @@ export function About() {
   return (
     <section 
       id="sobre" 
-      className="relative w-full bg-[var(--c-bg)] scroll-mt-20 sm:scroll-mt-24 xl:scroll-mt-28 py-14 sm:py-20 md:py-28 overflow-x-clip flex flex-col items-center justify-center select-none"
+      className="relative w-full bg-[var(--c-bg)] scroll-mt-20 sm:scroll-mt-24 xl:scroll-mt-28 py-12 sm:py-20 md:py-28 overflow-x-clip flex flex-col items-center justify-center select-none"
     >
       {/* Vitrine 2.5D Stacked */}
-      <div className="relative w-full max-w-[1440px] mx-auto h-[410px] sm:h-[500px] md:h-[540px] lg:h-[580px] flex items-center justify-center overflow-hidden z-10 md:[mask-image:linear-gradient(to_right,transparent_0%,black_6%,black_94%,transparent_100%)]">
+      <div className="relative w-full max-w-[1440px] mx-auto h-[420px] sm:h-[500px] md:h-[540px] lg:h-[580px] flex items-center justify-center overflow-hidden z-10 md:[mask-image:linear-gradient(to_right,transparent_0%,black_6%,black_94%,transparent_100%)]">
         <m.div 
           style={{ x: dragX }}
           onPointerDown={handlePointerDown}
@@ -153,37 +154,43 @@ export function About() {
             
             const scale = Math.max(1 - absDistance * 0.15, 0.65);
             const zIndex = 50 - absDistance;
-            const baseOffset = tier === "mobile" ? 106 : tier === "tablet" ? 174 : 226;
-            const secondaryOffset = tier === "mobile" ? 68 : tier === "tablet" ? 116 : 150;
+            const baseOffset = tier === "mobile" ? 114 : tier === "tablet" ? 174 : 226;
+            const secondaryOffset = tier === "mobile" ? 62 : tier === "tablet" ? 116 : 150;
+            const cardOpacity = isMobile && absDistance >= 3 ? 0 : 1;
             
             const translateX = isCenter 
               ? 0 
               : Math.sign(distance) * (baseOffset + (absDistance > 1 ? (absDistance - 1) * secondaryOffset : 0));
 
+            const dims = dimsFor(img.url);
+
             return (
               <m.div
                 key={index}
                 onClick={() => handleCardClick(index)}
-                className="absolute flex flex-col items-center cursor-pointer will-change-transform"
+                className="absolute flex flex-col items-center cursor-pointer"
                 animate={{
                   x: translateX,
                   scale: scale,
+                  opacity: cardOpacity,
                   zIndex: zIndex,
                 }}
                 transition={cardSpringTransition}
               >
-                <div className="relative w-[min(68vw,256px)] sm:w-[310px] md:w-[336px] lg:w-[366px] aspect-[3/4.1] rounded-[1.75rem] md:rounded-[2rem] overflow-hidden bg-white shadow-[0_20px_54px_rgba(0,0,0,0.12)] group">
+                <div className="relative w-[min(74vw,272px)] sm:w-[310px] md:w-[336px] lg:w-[366px] aspect-[3/4.1] rounded-[1.6rem] sm:rounded-[1.75rem] md:rounded-[2rem] overflow-hidden bg-white shadow-[0_18px_48px_rgba(0,0,0,0.12)] [contain:layout_paint] group">
                   <img
                     src={img.url}
                     alt={img.title}
-                    width={366}
-                    height={810}
+                    width={dims?.width ?? 366}
+                    height={dims?.height ?? 810}
                     loading="lazy"
                     decoding="async"
-                    className="absolute inset-0 w-full h-full object-cover pointer-events-none transition-transform duration-1000 group-hover:scale-105"
+                    className={`absolute inset-0 w-full h-full object-cover object-[50%_44%] md:object-center pointer-events-none transition-transform duration-1000 ${
+                      isCenter ? "group-hover:scale-105" : ""
+                    }`}
                     draggable="false"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent pointer-events-none opacity-80" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/72 via-black/10 to-transparent pointer-events-none opacity-85" />
                   
                   {/* Véu branco e título animados via CSS compositor (reduz 14 instâncias JS do Framer Motion) */}
                   <div 
@@ -192,17 +199,17 @@ export function About() {
                   />
                   
                   {isCenter && (
-                    <div className="absolute inset-0 border-[1.5px] border-[var(--c-accent)]/60 rounded-[1.75rem] md:rounded-[2rem] pointer-events-none" />
+                    <div className="absolute inset-0 border-[1.5px] border-[var(--c-accent)]/60 rounded-[1.6rem] sm:rounded-[1.75rem] md:rounded-[2rem] pointer-events-none" />
                   )}
                   
                   <div 
-                    className="absolute bottom-6 sm:bottom-8 left-0 right-0 px-6 flex flex-col items-center text-center pointer-events-none transition-[opacity,transform] duration-400"
+                    className="absolute bottom-5 sm:bottom-8 left-0 right-0 px-5 sm:px-6 flex flex-col items-center text-center pointer-events-none transition-[opacity,transform] duration-400"
                     style={{ 
                       opacity: isCenter ? 1 : 0.3,
                       transform: isCenter ? "translate3d(0,0,0)" : "translate3d(0,10px,0)",
                     }}
                   >
-                    <h3 className="text-white text-[1.35rem] md:text-[1.6rem] font-normal tracking-[-0.015em] drop-shadow-md" style={serif}>
+                    <h3 className="text-white text-[1.28rem] sm:text-[1.4rem] md:text-[1.6rem] font-normal tracking-[-0.015em] drop-shadow-md" style={serif}>
                       {img.title}
                     </h3>
                   </div>
@@ -218,7 +225,7 @@ export function About() {
           type="button"
           onClick={() => setCurrentIndex((prev) => prev - 1)}
           style={{ touchAction: "manipulation" }}
-          className="w-11 h-11 rounded-full border border-[rgba(var(--c-primary-rgb),0.36)] flex items-center justify-center text-[var(--c-primary)] hover:border-[var(--c-accent)] hover:text-[var(--c-accent-hover)] hover:bg-[var(--c-accent)]/5 active:scale-90 transition-all bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--c-primary)]"
+          className="w-11 h-11 rounded-full border border-[rgba(var(--c-primary-rgb),0.36)] flex items-center justify-center text-[var(--c-primary)] hover:border-[var(--c-accent)] hover:text-[var(--c-accent-hover)] hover:bg-[var(--c-accent)]/5 active:scale-90 transition-[color,background-color,border-color,transform] duration-200 bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--c-primary)]"
           aria-label="Foto anterior"
         >
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
@@ -237,7 +244,7 @@ export function About() {
             >
               <span
                 aria-hidden="true"
-                className={`block h-2 rounded-full transition-all duration-300 ${
+                className={`block h-2 rounded-full transition-[width,background-color] duration-300 ${
                   activeDot === idx ? "w-5 bg-[var(--c-accent-hover)]" : "w-2 bg-[#8D8A86]"
                 }`}
               />
@@ -249,7 +256,7 @@ export function About() {
           type="button"
           onClick={() => setCurrentIndex((prev) => prev + 1)}
           style={{ touchAction: "manipulation" }}
-          className="w-11 h-11 rounded-full border border-[rgba(var(--c-primary-rgb),0.36)] flex items-center justify-center text-[var(--c-primary)] hover:border-[var(--c-accent)] hover:text-[var(--c-accent-hover)] hover:bg-[var(--c-accent)]/5 active:scale-90 transition-all bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--c-primary)]"
+          className="w-11 h-11 rounded-full border border-[rgba(var(--c-primary-rgb),0.36)] flex items-center justify-center text-[var(--c-primary)] hover:border-[var(--c-accent)] hover:text-[var(--c-accent-hover)] hover:bg-[var(--c-accent)]/5 active:scale-90 transition-[color,background-color,border-color,transform] duration-200 bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--c-primary)]"
           aria-label="Próxima foto"
         >
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
@@ -257,4 +264,4 @@ export function About() {
       </div>
     </section>
   );
-}
+});
